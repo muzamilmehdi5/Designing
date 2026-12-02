@@ -1,0 +1,8 @@
+{
+  "name": "designing",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "devicon": "^2.18.0"
+  }
+}
