@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {
+    "design-mastery@libreuiux": true,
+    "accessibility-compliance@libreuiux": true,
+    "frontend-mobile-development@libreuiux": true,
+    "multi-platform-apps@libreuiux": true,
+    "vibe-coding@libreuiux": true,
+    "archetypal-alchemy@libreuiux": true
+  },
+  "extraKnownMarketplaces": {
+    "libreuiux": {
+      "source": {
+        "source": "github",
+        "repo": "Ormus-Solutions/LibreUIUX-Claude-Code"
+      }
+    }
+  }
+}
