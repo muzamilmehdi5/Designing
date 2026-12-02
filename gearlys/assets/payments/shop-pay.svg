@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 44" width="120" height="44">
+  <rect width="120" height="44" rx="8" fill="#5A31F4"/>
+  <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">shop</text>
+  <rect x="70" y="11" width="38" height="22" rx="6" fill="#FFFFFF"/>
+  <text x="89" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-size="14" font-weight="800" fill="#5A31F4">Pay</text>
+</svg>
