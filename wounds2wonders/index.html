@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wounds2Wonders — Creative Wellness Art Circles, Breathwork &amp; Meditation</title>
+  <meta name="description" content="Wounds2Wonders is a creative wellness initiative: art circles, guided meditation, breathwork and soul sessions — gentle, guided spaces where no art experience is needed.">
+  <!-- EDIT: set your live domain below once deployed -->
+  <link rel="canonical" href="https://www.example.com/">
+  <meta name="theme-color" content="#F8F4EC">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wounds2Wonders — Creative Wellness">
+  <meta property="og:description" content="Art circles, breathwork, meditation and soul sessions. Come as you are.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Wounds2Wonders",
+    "description": "A creative wellness initiative offering art circles, guided meditation, breathwork and soul sessions.",
+    "logo": "assets/img/emblem.webp",
+    "sameAs": ["https://www.instagram.com/wounds2wonders/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Reusable botanical marks, drawn as fine line work -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 60 160">
+      <path d="M30 158 C30 120 28 80 31 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M30 128 C18 122 10 110 8 98 C20 100 28 112 30 128Z M31 104 C43 98 51 86 53 74 C41 76 33 88 31 104Z M30 80 C19 74 13 63 12 52 C23 55 29 66 30 80Z M31 58 C41 52 47 42 48 32 C38 35 32 45 31 58Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <circle cx="31" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="bloom" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <ellipse cx="20" cy="10" rx="5" ry="8"/><ellipse cx="20" cy="30" rx="5" ry="8"/>
+        <ellipse cx="10" cy="20" rx="8" ry="5"/><ellipse cx="30" cy="20" rx="8" ry="5"/>
+        <circle cx="20" cy="20" r="3"/>
+      </g>
+    </symbol>
+    <symbol id="butterfly" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M24 10 C18 0 4 0 3 8 C2 16 12 18 23 18Z"/>
+        <path d="M24 10 C30 0 44 0 45 8 C46 16 36 18 25 18Z"/>
+        <path d="M23 19 C14 20 8 26 11 31 C14 35 21 30 23.5 22Z"/>
+        <path d="M25 19 C34 20 40 26 37 31 C34 35 27 30 24.5 22Z"/>
+        <path d="M24 8 L24 28" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ig" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g>
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Wounds2Wonders, back to top">
+        <img class="brand__mark" src="assets/img/emblem.webp" width="44" height="44" alt="">
+        <span class="brand__name">Wounds<i>2</i>Wonders</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+          <span class="nav__toggle-label">Menu</span>
+          <span class="nav__toggle-lines" aria-hidden="true"></span>
+        </button>
+        <div class="nav__menu" id="nav-menu" data-nav-menu>
+          <ul class="nav__list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <a class="btn btn--small btn--dark" href="#contact">Book a session</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Creative Wellness &nbsp;·&nbsp; Art &nbsp;·&nbsp; Breath &nbsp;·&nbsp; Stillness</p>
+          <h1 class="hero__title reveal" id="hero-title">
+            <span class="line">From wounds,</span>
+            <span class="line line--indent"><em>wonders</em> grow.</span>
+          </h1>
+          <p class="hero__lede reveal">Wounds2Wonders is a creative wellness space where art, breath and stillness help you meet what you carry — gently, and in good company. No art experience needed. Just come as you are.</p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--dark" href="#experiences">Explore Experiences <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn btn--line" href="#community">Join Our Community</a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__sun" aria-hidden="true"></div>
+          <figure class="hero__arch">
+            <img src="assets/img/emblem.webp" width="400" height="400" alt="Illustration of a woman meditating beneath a white butterfly, framed by wildflowers — the Wounds to Wonders emblem">
+          </figure>
+          <!-- PHOTO SLOT: replace the .photo__slot div with <img src="..." alt="..."> -->
+          <figure class="photo hero__photo tone-sage">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: an art circle in session">
+              <svg class="photo__mark" aria-hidden="true"><use href="#bloom"/></svg>
+              <span class="photo__label">Photo · Art circle in session</span>
+            </div>
+          </figure>
+          <svg class="hero__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <p class="hero__caption">Hands in paint,<br>hearts at rest.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="gathering reveal">
+          <span class="gathering__label">Circles gathering in</span>
+          <ul class="gathering__list">
+            <li>Art Circle Pakistan</li>
+            <li>Long Island Art Circle</li>
+            <li>Bahria Town Community</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <svg class="edge edge--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V36C180 8 360 0 560 22s420 52 620 30c110-12 190-30 260-44V80Z"/></svg>
+      <div class="container about__grid">
+        <div class="about__media">
+          <figure class="photo about__portrait tone-blush">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: portrait of the founder">
+              <svg class="photo__mark" aria-hidden="true"><use href="#butterfly"/></svg>
+              <span class="photo__label">Photo · Founder portrait</span>
+            </div>
+          </figure>
+          <figure class="photo about__detail tone-cream">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: certificate or artwork detail">
+              <span class="photo__label">Photo · Certificate or artwork</span>
+            </div>
+          </figure>
+          <svg class="about__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+
+        <div class="about__copy">
+          <p class="section-tag reveal"><span>01</span> About Wounds2Wonders</p>
+          <h2 class="display-2 reveal" id="about-title">A practice built on a simple belief: <em>healing can be made by hand.</em></h2>
+          <p class="body-l reveal">Wounds2Wonders brings people together to paint, breathe, reflect and rest. Each gathering is a guided, judgement-free space where creativity becomes a way of listening to yourself — not a performance to get right.</p>
+
+          <div class="founder reveal">
+            <p class="founder__kicker">The founder</p>
+            <p class="founder__name"><span class="edit" title="Editable placeholder">[Founder name]</span></p>
+            <p class="founder__role">Creative Wellness Facilitator</p>
+            <!-- EDIT: replace with the founder's own story, in their words -->
+            <p class="founder__story"><span class="edit">[Founder story — two or three short paragraphs in the founder's own voice: what led them to this work, what they learned along the way, and why they started Wounds2Wonders. Add certifications or training here once confirmed.]</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <blockquote class="mission reveal">
+          <p class="mission__kicker">Our mission</p>
+          <p class="mission__text">To make creative wellness <em>warm, accessible and human</em> — a place where nobody needs to be “good at art” to feel better for having made some.</p>
+        </blockquote>
+
+        <ol class="principles">
+          <li class="reveal"><span class="principles__n">i.</span><h3>Process over perfection</h3><p>There is no right way to hold a brush. What matters is what you notice while you do.</p></li>
+          <li class="reveal"><span class="principles__n">ii.</span><h3>Feel first, then form</h3><p>Breath and stillness open each session, so the making comes from somewhere real.</p></li>
+          <li class="reveal"><span class="principles__n">iii.</span><h3>Together, gently</h3><p>Healing is lighter in company. Every circle is held with care, consent and kindness.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 3. EXPERIENCES ============ -->
+    <section class="experiences" id="experiences" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="experiences__head">
+          <p class="section-tag section-tag--light reveal"><span>02</span> Our Experiences</p>
+          <h2 class="display-2 reveal" id="exp-title">Ways to gather, <em>make &amp; breathe.</em></h2>
+          <p class="experiences__intro reveal">Five gentle doorways into creative wellness. Begin wherever feels right — each one can be joined with no prior experience.</p>
+        </header>
+
+        <ul class="exp-list" data-exp-list>
+          <li class="exp reveal" data-preview="Art circle" data-tone="blush">
+            <span class="exp__n">01</span>
+            <h3 class="exp__title">Creative Wellness <em>Art Circles</em></h3>
+            <p class="exp__text">Guided art-making in a small circle. Paint, colour and collage become a way to slow down, listen inward and share — with no technique to worry about.</p>
+            <a class="exp__link" href="#contact" data-interest="Creative Wellness Art Circle" aria-label="Enquire about Creative Wellness Art Circles"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li class="exp reveal" data-preview="Guided meditation" data-tone="sage">
+            <span class="exp__n">02</span>
+            <h3 class="exp__title">Guided <em>Meditation</em></h3>
+            <p class="exp__text">Spoken meditations that settle the body and soften a busy mind. A quiet place to arrive — before making anything, or instead of it.</p>
+            <a class="exp__link" href="#contact" data-interest="Guided Meditation" aria-label="Enquire about Guided Meditation"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li class="exp reveal" data-preview="Breathwork" data-tone="cream">
+            <span class="exp__n">03</span>
+            <h3 class="exp__title">Breathwork <em>Sessions</em></h3>
+            <p class="exp__text">Simple, guided breathing practices to release tension and restore a sense of steadiness. Always invitational, always at your own pace.</p>
+            <a class="exp__link" href="#contact" data-interest="Breathwork Session" aria-label="Enquire about Breathwork Sessions"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li class="exp reveal" data-preview="Soul session" data-tone="blush">
+            <span class="exp__n">04</span>
+            <h3 class="exp__title">Soul <em>Sessions</em></h3>
+            <p class="exp__text">A more personal space for reflection — creative prompts, breath and conversation woven together. <span class="edit edit--light">[Confirm format: one-to-one or small group]</span></p>
+            <a class="exp__link" href="#contact" data-interest="Soul Session" aria-label="Enquire about Soul Sessions"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+          <li class="exp reveal" data-preview="Community workshop" data-tone="sage">
+            <span class="exp__n">05</span>
+            <h3 class="exp__title">Community <em>Workshops</em></h3>
+            <p class="exp__text">Collaborative sessions for schools, organisations and neighbourhoods — creative wellness brought to where people already gather.</p>
+            <a class="exp__link" href="#contact" data-interest="Community Workshop" aria-label="Enquire about Community Workshops"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+        </ul>
+      </div>
+      <!-- Hover preview (desktop, fine pointers only) -->
+      <div class="exp-preview" data-exp-preview aria-hidden="true">
+        <div class="photo__slot"><svg class="photo__mark"><use href="#bloom"/></svg><span class="photo__label" data-exp-preview-label>Photo</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. UPCOMING EVENTS ============ -->
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="container events__grid">
+        <div class="events__aside">
+          <p class="section-tag reveal"><span>03</span> Upcoming Events</p>
+          <h2 class="display-2 reveal" id="events-title">Upcoming <em>gatherings</em></h2>
+          <p class="body-m reveal">New dates are shared on Instagram first. Seats in each circle are kept small, so it's worth saying hello early.</p>
+          <a class="text-link reveal" href="https://www.instagram.com/wounds2wonders/" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#ig"/></svg> Follow @wounds2wonders
+          </a>
+        </div>
+
+        <div class="events__list">
+          <!-- EDIT: these two rows are templates. Duplicate one per confirmed event and replace every [bracketed] value. -->
+          <article class="event reveal">
+            <div class="event__date" aria-label="Date to be confirmed">
+              <span class="event__day edit">DD</span>
+              <span class="event__month edit">Month</span>
+            </div>
+            <div class="event__body">
+              <p class="event__type">Creative Wellness Art Circle</p>
+              <h3 class="event__title"><span class="edit">[Event title]</span></h3>
+              <dl class="event__meta">
+                <div><dt>Where</dt><dd><span class="edit">[Venue, city]</span></dd></div>
+                <div><dt>When</dt><dd><span class="edit">[Start – end time]</span></dd></div>
+                <div><dt>Exchange</dt><dd><span class="edit">[Price]</span></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn--small btn--line event__cta" href="#contact" data-interest="Event registration">Register interest</a>
+          </article>
+
+          <article class="event reveal">
+            <div class="event__date" aria-label="Date to be confirmed">
+              <span class="event__day edit">DD</span>
+              <span class="event__month edit">Month</span>
+            </div>
+            <div class="event__body">
+              <p class="event__type">Breathwork &amp; Meditation</p>
+              <h3 class="event__title"><span class="edit">[Event title]</span></h3>
+              <dl class="event__meta">
+                <div><dt>Where</dt><dd><span class="edit">[Venue, city]</span></dd></div>
+                <div><dt>When</dt><dd><span class="edit">[Start – end time]</span></dd></div>
+                <div><dt>Exchange</dt><dd><span class="edit">[Price]</span></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn--small btn--line event__cta" href="#contact" data-interest="Event registration">Register interest</a>
+          </article>
+
+          <div class="events__note reveal">
+            <svg class="icon-lg" aria-hidden="true"><use href="#butterfly"/></svg>
+            <p><strong>Hosting a group?</strong> Private circles can be arranged for teams, schools, friends and community spaces. <a href="#contact" data-interest="Private circle">Ask about a private circle</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. COMMUNITY ============ -->
+    <section class="community" id="community" aria-labelledby="community-title">
+      <svg class="edge edge--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V20c240 40 520 56 760 34S1240 0 1440 28V80Z"/></svg>
+      <div class="container">
+        <header class="community__head">
+          <p class="section-tag reveal"><span>04</span> Our Community</p>
+          <h2 class="display-1 reveal" id="community-title">A circle that keeps <em>widening.</em></h2>
+          <p class="body-m community__intro reveal">From living rooms to community halls, each circle is made of the people in it. These are some of the places we gather.</p>
+        </header>
+
+        <div class="collage">
+          <figure class="photo c-1 tone-blush reveal">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: Art Circle Pakistan gathering"><span class="photo__label">Photo · Art Circle Pakistan</span></div>
+          </figure>
+          <figure class="photo c-2 tone-cream reveal">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: close-up of artwork"><span class="photo__label">Photo · Artwork close-up</span></div>
+          </figure>
+          <div class="chapter c-3 reveal">
+            <span class="chapter__n">I.</span>
+            <h3>Art Circle Pakistan</h3>
+            <p><span class="edit">[One line on this circle — where it meets and who it welcomes]</span></p>
+          </div>
+          <figure class="photo c-4 tone-sage reveal">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: Long Island Art Circle"><span class="photo__label">Photo · Long Island Art Circle</span></div>
+          </figure>
+          <div class="chapter c-5 reveal">
+            <span class="chapter__n">II.</span>
+            <h3>Long Island Art Circle</h3>
+            <p><span class="edit">[One line on this circle — where it meets and who it welcomes]</span></p>
+          </div>
+          <figure class="photo c-6 tone-cream reveal">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: Bahria Town community activity"><span class="photo__label">Photo · Bahria Town activity</span></div>
+          </figure>
+          <div class="chapter c-7 reveal">
+            <span class="chapter__n">III.</span>
+            <h3>Bahria Town Community</h3>
+            <p><span class="edit">[One line on these activities — who took part and what was made]</span></p>
+          </div>
+          <figure class="photo c-8 tone-blush reveal">
+            <div class="photo__slot" role="img" aria-label="Photo placeholder: participants sharing their work"><span class="photo__label">Photo · Sharing circle</span></div>
+          </figure>
+        </div>
+
+        <div class="community__cta reveal">
+          <p>Want a circle near you, or to bring one to your community?</p>
+          <div class="hero__actions">
+            <a class="btn btn--dark" href="#contact" data-interest="Join the community">Join the community</a>
+            <a class="btn btn--line" href="https://www.instagram.com/wounds2wonders/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg> See more on Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PARTICIPANT EXPERIENCES ============ -->
+    <section class="voices" aria-labelledby="voices-title">
+      <div class="container voices__grid">
+        <header class="voices__head">
+          <p class="section-tag reveal"><span>05</span> Participant Experiences</p>
+          <h2 class="display-2 reveal" id="voices-title">In their <em>own words.</em></h2>
+          <!-- EDIT: add only real feedback, shared with each participant's permission -->
+          <p class="voices__note reveal">Placeholders shown — real words from participants, shared with permission, will live here.</p>
+        </header>
+
+        <figure class="quote quote--lead reveal">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <blockquote><p><span class="edit">[A participant's words, in their own voice — short, specific and unedited. What did they feel during the circle, and what stayed with them afterwards?]</span></p></blockquote>
+          <figcaption><span class="edit">[First name]</span> <span class="quote__ctx">— <span class="edit">[Session attended]</span></span></figcaption>
+        </figure>
+
+        <figure class="quote quote--b reveal">
+          <blockquote><p><span class="edit">[Second testimonial — one or two sentences.]</span></p></blockquote>
+          <figcaption><span class="edit">[First name]</span> <span class="quote__ctx">— <span class="edit">[Session]</span></span></figcaption>
+        </figure>
+
+        <figure class="quote quote--c reveal">
+          <blockquote><p><span class="edit">[Third testimonial — one or two sentences.]</span></p></blockquote>
+          <figcaption><span class="edit">[First name]</span> <span class="quote__ctx">— <span class="edit">[Session]</span></span></figcaption>
+        </figure>
+
+        <svg class="voices__butterfly" aria-hidden="true"><use href="#butterfly"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ 7. FREE RESOURCES ============ -->
+    <section class="resources" id="resources" aria-labelledby="res-title">
+      <div class="container resources__grid">
+        <div class="booklet-wrap reveal" aria-hidden="true">
+          <div class="booklet">
+            <div class="booklet__cover">
+              <span class="booklet__tag">Free guide</span>
+              <img src="assets/img/emblem.webp" width="400" height="400" alt="" loading="lazy">
+              <span class="booklet__title">Breathe, <em>gently.</em></span>
+              <span class="booklet__sub">A breathwork guide for ordinary days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="resources__copy">
+          <p class="section-tag section-tag--light reveal"><span>06</span> Free Resources</p>
+          <h2 class="display-2 reveal" id="res-title">Small practices for <em>ordinary days.</em></h2>
+          <p class="body-m reveal">You don't need a workshop to begin. Start with a breath, a page, a few quiet minutes — then come and join us when you're ready.</p>
+
+          <ul class="res-list reveal">
+            <li><span>Free Breathwork Guide</span><span class="res-list__meta">Sent by email</span></li>
+            <li><span>Creative journaling prompts</span><span class="res-list__meta edit edit--light">[Add or remove]</span></li>
+            <li><span>Guided meditation audio</span><span class="res-list__meta edit edit--light">[Add or remove]</span></li>
+          </ul>
+
+          <form class="newsletter reveal" id="newsletter" data-form="newsletter" novalidate>
+            <label class="newsletter__label" for="nl-email">Get the free guide &amp; gentle updates</label>
+            <div class="newsletter__row">
+              <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+              <button class="btn btn--ivory" type="submit">Send me the guide</button>
+            </div>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="newsletter__fine">One or two letters a month. Unsubscribe any time.</p>
+          </form>
+        </div>
+
+        <!-- A breath to try now -->
+        <div class="breath reveal" data-breath>
+          <div class="breath__circle" aria-hidden="true"><span class="breath__core"></span></div>
+          <div class="breath__copy">
+            <p class="breath__kicker">Try it now</p>
+            <p class="breath__cue" aria-live="polite" data-breath-cue>One slow breath: in for four, out for six.</p>
+            <button class="btn btn--small btn--ivory-line" type="button" data-breath-toggle aria-pressed="false">Begin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="section-tag reveal"><span>07</span> Questions</p>
+          <h2 class="display-2 reveal" id="faq-title">Before you <em>arrive.</em></h2>
+          <p class="body-m reveal">Something we haven't answered? <a class="inline-link" href="#contact">Send a message</a> — no question is too small.</p>
+          <svg class="faq__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+
+        <div class="faq__list">
+          <details class="qa reveal">
+            <summary>Do I need to be good at art?</summary>
+            <div class="qa__a"><p>Not at all. Circles are about the process, not the result. Many people arrive having not painted since school — everything is guided, and every kind of mark is welcome.</p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>What should I bring?</summary>
+            <div class="qa__a"><p>Usually just yourself and comfortable clothes. <span class="edit">[Confirm whether art materials are provided for each session type.]</span></p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>How do I book a place?</summary>
+            <div class="qa__a"><p>Use the booking form below or send a message on Instagram, and you'll receive details for the session you're interested in. <span class="edit">[Add online booking link here once set up.]</span></p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>Are sessions in person or online?</summary>
+            <div class="qa__a"><p><span class="edit">[Confirm which experiences are offered in person, online, or both, and where.]</span></p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>Is this the same as therapy?</summary>
+            <div class="qa__a"><p>No. Creative wellness sessions are supportive and reflective, but they are not a substitute for medical or psychological care. If you are going through something difficult, please also reach out to a qualified professional.</p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>Is breathwork suitable for everyone?</summary>
+            <div class="qa__a"><p>Practices are gentle and always optional. If you are pregnant or have a heart, respiratory or other health condition, please check with your doctor first and let the facilitator know before the session.</p></div>
+          </details>
+          <details class="qa reveal">
+            <summary>What if I need to cancel?</summary>
+            <div class="qa__a"><p><span class="edit">[Add your cancellation and refund policy.]</span></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CONTACT & BOOKING ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <svg class="edge edge--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C220 10 420 4 660 26s500 46 780 10V80Z"/></svg>
+      <div class="container contact__grid">
+        <div class="contact__copy">
+          <p class="section-tag reveal"><span>08</span> Contact &amp; Booking</p>
+          <h2 class="display-1 reveal" id="contact-title">Come as you are. <em>We'll begin there.</em></h2>
+          <p class="body-m reveal">Tell us what you're curious about — a circle, a breathwork session, a private workshop for your group — and we'll reply with details and next steps.</p>
+
+          <ul class="contact__channels reveal">
+            <li>
+              <span class="contact__k">Instagram</span>
+              <a href="https://www.instagram.com/wounds2wonders/" target="_blank" rel="noopener">@wounds2wonders</a>
+            </li>
+            <li>
+              <span class="contact__k">Email</span>
+              <!-- EDIT: replace with the real address, and set CONTACT_EMAIL in js/main.js -->
+              <span class="edit">[hello@yourdomain.com]</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" data-form="contact" novalidate>
+          <div class="contact-form__head">
+            <svg aria-hidden="true"><use href="#butterfly"/></svg>
+            <p>Booking enquiry</p>
+            <span>Every field is needed so we can reply properly.</span>
+          </div>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-interest">I'm interested in</label>
+            <select id="cf-interest" name="interest">
+              <option>Creative Wellness Art Circle</option>
+              <option>Guided Meditation</option>
+              <option>Breathwork Session</option>
+              <option>Soul Session</option>
+              <option>Community Workshop</option>
+              <option>Event registration</option>
+              <option>Private circle</option>
+              <option>Join the community</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="4" required placeholder="A little about what you're looking for"></textarea>
+          </div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--dark btn--block" type="submit">Send booking enquiry <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/img/emblem.webp" width="88" height="88" alt="" loading="lazy">
+          <p>A creative wellness initiative.<br>Art, breath and stillness — together.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+          <ul>
+            <li><a href="#resources">Free resources</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact &amp; booking</a></li>
+          </ul>
+          <ul>
+            <li><a href="https://www.instagram.com/wounds2wonders/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg> Instagram</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__word" aria-hidden="true">Wounds<i>2</i>Wonders</p>
+      <div class="footer__base">
+        <p>© <span data-year>2026</span> Wounds2Wonders. All rights reserved.</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
