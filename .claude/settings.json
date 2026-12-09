@@ -5,13 +5,20 @@
     "frontend-mobile-development@libreuiux": true,
     "multi-platform-apps@libreuiux": true,
     "vibe-coding@libreuiux": true,
-    "archetypal-alchemy@libreuiux": true
+    "archetypal-alchemy@libreuiux": true,
+    "kling-ai@klingai": true
   },
   "extraKnownMarketplaces": {
     "libreuiux": {
       "source": {
         "source": "github",
         "repo": "Ormus-Solutions/LibreUIUX-Claude-Code"
+      }
+    },
+    "klingai": {
+      "source": {
+        "source": "github",
+        "repo": "klingai-tech/claude-plugin"
       }
     }
   }
