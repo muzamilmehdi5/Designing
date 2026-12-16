@@ -13,7 +13,7 @@ router.use((req, res, next) => {
 });
 
 router.get("/products", (req, res) => {
-  const rows = db.prepare(`${C.PRODUCT_SELECT} WHERE p.status = 'active' ORDER BY p.featured DESC, p.created_at ASC, p.id ASC`).all();
+  const rows = db.prepare(`${C.PRODUCT_SELECT} WHERE p.status = 'active' AND (c.id IS NULL OR c.status = 'active') ORDER BY p.featured DESC, p.created_at ASC, p.id ASC`).all();
   const imgs = C.imagesFor(rows.map((r) => r.id));
   const s = C.getSettings();
   res.json({
@@ -23,7 +23,7 @@ router.get("/products", (req, res) => {
 });
 
 router.get("/products/:slug", (req, res) => {
-  const row = db.prepare(`${C.PRODUCT_SELECT} WHERE p.slug = ? AND p.status = 'active'`).get(String(req.params.slug));
+  const row = db.prepare(`${C.PRODUCT_SELECT} WHERE p.slug = ? AND p.status = 'active' AND (c.id IS NULL OR c.status = 'active')`).get(String(req.params.slug));
   if (!row) return res.status(404).json({ error: "Product not found." });
   const s = C.getSettings();
   res.json({ store: { name: s.store_name, currency: s.currency }, product: C.serialize(row, C.imagesFor([row.id]).get(row.id)) });

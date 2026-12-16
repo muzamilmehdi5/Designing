@@ -83,7 +83,13 @@ CREATE TABLE IF NOT EXISTS settings (
 );
 `);
 
-const DEFAULT_SETTINGS = { store_name: "NAZ", currency: "PKR", low_stock_threshold: "5" };
+/* Migrations for databases created by earlier versions. */
+const catCols = db.prepare("PRAGMA table_info(categories)").all().map((c) => c.name);
+if (!catCols.includes("status")) db.exec("ALTER TABLE categories ADD COLUMN status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','draft'))");
+if (!catCols.includes("image_path")) db.exec("ALTER TABLE categories ADD COLUMN image_path TEXT");
+if (!catCols.includes("updated_at")) db.exec("ALTER TABLE categories ADD COLUMN updated_at TEXT");
+
+const DEFAULT_SETTINGS ={ store_name: "NAZ", currency: "PKR", low_stock_threshold: "5" };
 const insSetting = db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)");
 for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) insSetting.run(k, v);
 

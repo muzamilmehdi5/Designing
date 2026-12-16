@@ -11,8 +11,8 @@ const sanitizeHtml = require("sanitize-html");
 const { db, ROOT } = require("./db");
 
 const UPLOAD_DIR = process.env.NAZ_UPLOAD_DIR || path.join(ROOT, "uploads");
-const PRODUCT_UPLOAD_DIR = path.join(UPLOAD_DIR, "products");
-fs.mkdirSync(PRODUCT_UPLOAD_DIR, { recursive: true });
+const IMAGE_FOLDERS = ["products", "categories"];
+IMAGE_FOLDERS.forEach((f) => fs.mkdirSync(path.join(UPLOAD_DIR, f), { recursive: true }));
 
 class ValidationError extends Error {
   constructor(message, field) { super(message); this.status = 400; this.field = field; }
@@ -143,18 +143,20 @@ function sniffImage(buf) {
   return null;
 }
 
-function storeImage(file) {
+function storeImage(file, folder = "products") {
+  if (!IMAGE_FOLDERS.includes(folder)) throw new Error("Unknown image folder");
   const ext = sniffImage(file.buffer);
   if (!ext) throw new ValidationError(`"${file.originalname}" is not a JPG, PNG, WebP or GIF image.`, "images");
   const name = `${Date.now().toString(36)}-${crypto.randomBytes(8).toString("hex")}.${ext}`;
-  fs.writeFileSync(path.join(PRODUCT_UPLOAD_DIR, name), file.buffer, { flag: "wx" });
-  return `uploads/products/${name}`;
+  fs.writeFileSync(path.join(UPLOAD_DIR, folder, name), file.buffer, { flag: "wx" });
+  return `uploads/${folder}/${name}`;
 }
 
 /** Delete a stored upload. Bundled site assets (assets/...) are never deleted. */
 function removeImageFile(relPath) {
-  if (!relPath || !relPath.startsWith("uploads/products/")) return;
-  const abs = path.join(UPLOAD_DIR, "products", path.basename(relPath));
+  const folder = relPath && IMAGE_FOLDERS.find((f) => relPath.startsWith(`uploads/${f}/`));
+  if (!folder) return;
+  const abs = path.join(UPLOAD_DIR, folder, path.basename(relPath));
   fs.promises.unlink(abs).catch(() => {});
 }
 
@@ -192,7 +194,7 @@ function serialize(p, images, { admin = false } = {}) {
     sale_price: onSale ? fromCents(p.sale_price_cents) : null,
     on_sale: onSale,
     discount_percent: onSale ? discountPercent(p.price_cents, p.sale_price_cents) : 0,
-    category: p.category_id ? { id: p.category_id, name: p.category_name, slug: p.category_slug } : null,
+    category: p.category_id ? { id: p.category_id, name: p.category_name, slug: p.category_slug, status: p.category_status } : null,
     in_stock: inStock,
     stock_quantity: p.stock_quantity,
     featured: !!p.featured,
@@ -212,7 +214,7 @@ function serialize(p, images, { admin = false } = {}) {
   return out;
 }
 
-const PRODUCT_SELECT = `SELECT p.*, c.name AS category_name, c.slug AS category_slug
+const PRODUCT_SELECT = `SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.status AS category_status
   FROM products p LEFT JOIN categories c ON c.id = p.category_id`;
 
 function getProductRow(id) {

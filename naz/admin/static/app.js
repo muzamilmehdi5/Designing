@@ -43,6 +43,7 @@
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     clear: '<path d="M6 4h12M12 4l-4 16M4 20l16-16"/>',
     percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    eyeoff: '<path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   };
   const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
@@ -100,18 +101,18 @@
   }
 
   /* ---------- modal ---------- */
-  function modal({ title, text = "", body = "", confirmLabel = "Confirm", danger = false, onConfirm }) {
+  function modal({ title, text = "", body = "", confirmLabel = "Confirm", cancelLabel = "Cancel", danger = false, size = "", hideConfirm = false, onConfirm, onOpen }) {
     return new Promise((resolve) => {
       const root = $("[data-modal-root]");
       const last = document.activeElement;
       root.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal__scrim" data-close></div>
-        <form class="modal__box" novalidate>
+        <form class="modal__box ${size ? "modal__box--" + size : ""}" novalidate>
           <div class="modal__head"><h2 id="modal-title">${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>
           ${body ? `<div class="modal__body">${body}</div>` : '<div class="modal__body" hidden></div>'}
           <div class="modal__foot">
-            <button type="button" class="btn" data-close>Cancel</button>
-            <button type="submit" class="btn ${danger ? "btn--danger-solid" : "btn--primary"}">${esc(confirmLabel)}</button>
+            <button type="button" class="btn" data-close>${esc(cancelLabel)}</button>
+            ${hideConfirm ? "" : `<button type="submit" class="btn ${danger ? "btn--danger-solid" : "btn--primary"}">${esc(confirmLabel)}</button>`}
           </div>
         </form></div>`;
       const form = $("form", root);
@@ -122,13 +123,16 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const btn = $("button[type=submit]", form);
+        if (hideConfirm) return;
         if (!onConfirm) return done(true);
         btn.classList.add("is-loading"); btn.disabled = true;
         try { const r = await onConfirm(form); if (r !== false) done(r ?? true); }
         catch (err) { showFieldError(form, err); }
         finally { btn.classList.remove("is-loading"); btn.disabled = false; }
       });
-      (form.querySelector("input, textarea, select") || $("button[type=submit]", form)).focus();
+      if (onOpen) onOpen(form, done);
+      const first = form.querySelector("input:not([type=file]):not([type=radio]), textarea, select") || $("button[type=submit]", form) || $("[data-close].btn", form);
+      if (first) first.focus();
     });
   }
   const confirmDialog = (opts) => modal({ confirmLabel: "Delete", danger: true, ...opts });
@@ -146,6 +150,89 @@
       input.focus && input.focus();
     }
     toast(err.message, "error");
+  }
+
+  /* ---------- image upload + preview modals ---------- */
+  const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+  const fileSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB");
+  function imageProblem(f) {
+    if (!IMAGE_TYPES.includes(f.type)) return `"${f.name}" isn't a JPG, PNG, WebP or GIF image.`;
+    if (f.size > MAX_IMAGE_BYTES) return `"${f.name}" is ${fileSize(f.size)}. Images must be 5 MB or smaller.`;
+    return null;
+  }
+
+  /** Choose images, preview them, drop the ones you don't want, then confirm. Resolves to File[] or false. */
+  function uploadImagesModal({ room = 12, initial = [], multiple = true, title = "Upload images" } = {}) {
+    let picked = [];
+    let draw = () => {};
+    const addList = (list) => {
+      const errors = [];
+      [...list].forEach((f) => {
+        const problem = imageProblem(f);
+        if (problem) return errors.push(problem);
+        if (!multiple) { picked.forEach((p) => URL.revokeObjectURL(p.url)); picked = []; }
+        if (picked.length >= room) return errors.push(`Only ${room} image${room === 1 ? "" : "s"} can be added here.`);
+        picked.push({ file: f, url: URL.createObjectURL(f) });
+      });
+      draw(errors);
+    };
+    return modal({
+      title, size: "lg", confirmLabel: multiple ? "Add images" : "Use this image",
+      text: multiple ? `JPG, PNG, WebP or GIF, up to 5 MB each. You can add ${room} more.` : "JPG, PNG, WebP or GIF, up to 5 MB.",
+      body: `<button type="button" class="dropzone" data-pick>${icon("upload")}<strong>Choose ${multiple ? "images" : "an image"} from your computer</strong><span>or drag and drop ${multiple ? "them" : "it"} here</span></button>
+             <input type="file" accept="${IMAGE_TYPES.join(",")}" ${multiple ? "multiple" : ""} class="sr-only" data-input tabindex="-1" aria-hidden="true">
+             <div class="upload-errors" data-errors role="alert"></div>
+             <div class="upload-list" data-list></div>`,
+      onOpen: (form) => {
+        const input = $("[data-input]", form), pick = $("[data-pick]", form), list = $("[data-list]", form), errs = $("[data-errors]", form);
+        const submit = $("button[type=submit]", form);
+        draw = (errors = []) => {
+          errs.innerHTML = errors.map((m) => `<p>${icon("alert")}${esc(m)}</p>`).join("");
+          list.innerHTML = picked.map((p, i) => `<figure class="upload-item"><img src="${esc(p.url)}" alt=""><figcaption><strong>${esc(p.file.name)}</strong><span>${fileSize(p.file.size)}</span></figcaption><button type="button" class="btn btn--sm btn--ghost btn--icon btn--danger" data-rm="${i}" aria-label="Remove ${esc(p.file.name)}">${icon("x")}</button></figure>`).join("");
+          submit.disabled = !picked.length;
+          submit.textContent = picked.length ? (multiple ? `Add ${picked.length} image${picked.length > 1 ? "s" : ""}` : "Use this image") : (multiple ? "Add images" : "Use this image");
+        };
+        pick.addEventListener("click", () => input.click());
+        input.addEventListener("change", () => { addList(input.files); input.value = ""; });
+        ["dragenter", "dragover"].forEach((ev) => pick.addEventListener(ev, (e) => { e.preventDefault(); pick.classList.add("is-over"); }));
+        ["dragleave", "drop"].forEach((ev) => pick.addEventListener(ev, (e) => { e.preventDefault(); pick.classList.remove("is-over"); }));
+        pick.addEventListener("drop", (e) => addList(e.dataTransfer.files));
+        list.addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (!b) return; const [x] = picked.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(x.url); draw(); });
+        addList(initial);
+        if (!initial.length) draw();
+      },
+      onConfirm: () => {
+        if (!picked.length) throw new ApiError("Choose at least one image.", 400);
+        return picked.map((p) => p.file);
+      },
+    }).then((r) => { if (!r) picked.forEach((p) => URL.revokeObjectURL(p.url)); return r; });
+  }
+
+  /** Large image viewer with previous / next. */
+  function imagePreview(images, start = 0) {
+    if (!images.length) return;
+    let i = Math.max(0, start);
+    return modal({
+      title: "Image preview", size: "xl", hideConfirm: true, cancelLabel: "Close",
+      body: `<div class="preview"><img data-img alt=""><button type="button" class="preview__nav preview__nav--prev" data-prev aria-label="Previous image">${icon("left")}</button><button type="button" class="preview__nav preview__nav--next" data-next aria-label="Next image">${icon("right")}</button></div>
+             <div class="preview__meta"><span data-alt></span><span class="muted" data-count></span></div>`,
+      onOpen: (form) => {
+        const img = $("[data-img]", form);
+        const show = () => {
+          const im = images[i];
+          img.src = im.url; img.alt = im.alt || "";
+          $("[data-alt]", form).textContent = [i === 0 ? "Main image" : "", im.label || "", im.alt || ""].filter(Boolean).join(" · ");
+          $("[data-count]", form).textContent = `${i + 1} of ${images.length}`;
+          $("[data-prev]", form).hidden = $("[data-next]", form).hidden = images.length < 2;
+        };
+        const go = (d) => { i = (i + d + images.length) % images.length; show(); };
+        $("[data-prev]", form).addEventListener("click", () => go(-1));
+        $("[data-next]", form).addEventListener("click", () => go(1));
+        form.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+        show();
+      },
+    });
   }
 
   // Clear a field's error as soon as the user edits it.
@@ -171,6 +258,8 @@
     [/^#\/products$/, renderProducts, "products"],
     [/^#\/products\/new$/, () => renderEditor(null), "products"],
     [/^#\/products\/(\d+)$/, (m) => renderEditor(Number(m[1])), "products"],
+    [/^#\/products\/(\d+)\/view$/, (m) => renderProductDetails(Number(m[1])), "products"],
+    [/^#\/categories\/(\d+)$/, (m) => renderCategoryDetails(Number(m[1])), "categories"],
     [/^#\/categories$/, renderCategories, "categories"],
     [/^#\/sales$/, renderSales, "sales"],
     [/^#\/settings$/, renderSettings, "settings"],
@@ -190,10 +279,14 @@
     const match = routes.find(([re]) => re.test(hash));
     if (!match) { location.replace("#/dashboard"); return; }
     currentHash = hash;
+    $$(".toast--error").forEach((t) => t.remove()); // errors belong to the page they happened on
     $$("[data-route]").forEach((a) => a.classList.toggle("is-active", a.dataset.route === match[2]));
     $$("[data-route]").forEach((a) => (a.dataset.route === match[2] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     closeNav();
-    view.innerHTML = '<div class="loader" aria-label="Loading"></div>';
+    view.innerHTML = `<div class="skeleton-page" aria-busy="true" aria-label="Loading">
+      <div class="skeleton skeleton--title"></div><div class="skeleton skeleton--sub"></div>
+      <div class="stats">${'<div class="card stat"><div class="skeleton"></div><div class="skeleton skeleton--big"></div><div class="skeleton skeleton--sub"></div></div>'.repeat(4)}</div>
+      <div class="card">${'<div class="skeleton-row"><div class="skeleton skeleton--img"></div><div class="skeleton"></div><div class="skeleton skeleton--short"></div></div>'.repeat(4)}</div></div>`;
     window.scrollTo(0, 0);
     try { await match[1](hash.match(match[0])); }
     catch (err) {
@@ -231,8 +324,17 @@
 
   /* ---------- logout ---------- */
   $("[data-logout]").addEventListener("click", async () => {
-    try { await api("POST", "/api/auth/logout"); } catch (e) { /* ignore */ }
-    location.href = "/admin/login";
+    closeNav();
+    const ok = await modal({
+      title: "Log out?",
+      text: dirty ? "Are you sure you want to log out? You have unsaved changes that will be lost." : "Are you sure you want to log out?",
+      confirmLabel: "Logout",
+      danger: true,
+      onConfirm: async () => { await api("POST", "/api/auth/logout"); return true; },
+    });
+    if (!ok) return;
+    dirty = false;
+    location.replace("/admin/login");
   });
 
   /* =====================================================================
@@ -254,7 +356,7 @@
     if (p.stock_quantity <= low) return `<span class="badge badge--warn">${p.stock_quantity} left</span>`;
     return `<span class="muted">${p.stock_quantity} in stock</span>`;
   }
-  const productName = (p) => `<div class="prod">${thumb(p)}<div><a class="prod__name" href="#/products/${p.id}">${esc(p.name)}</a><span class="prod__sub">${esc([p.brand, p.category && p.category.name].filter(Boolean).join(" · ") || "No category")}</span></div></div>`;
+  const productName = (p) => `<div class="prod">${thumb(p)}<div><a class="prod__name" href="#/products/${p.id}/view">${esc(p.name)}</a><span class="prod__sub">${esc([p.brand, p.category && p.category.name].filter(Boolean).join(" · ") || "No category")}</span></div></div>`;
 
   /* =====================================================================
      Dashboard
@@ -366,11 +468,13 @@
           <td data-label="Updated" class="muted">${esc(date(p.updated_at))}</td>
           <td class="actions">
             <a class="btn btn--sm" href="#/products/${p.id}">${icon("edit")}Edit</a>
+            <button class="btn btn--sm btn--ghost btn--icon" type="button" data-status aria-label="${p.status === "active" ? "Move " + esc(p.name) + " to draft" : "Publish " + esc(p.name)}" title="${p.status === "active" ? "Move to draft (hide from store)" : "Publish (show on store)"}">${icon(p.status === "active" ? "eyeoff" : "eye")}</button>
             <button class="btn btn--sm btn--ghost btn--icon" type="button" data-dup aria-label="Duplicate ${esc(p.name)}" title="Duplicate">${icon("copy")}</button>
             <button class="btn btn--sm btn--ghost btn--icon btn--danger" type="button" data-del aria-label="Delete ${esc(p.name)}" title="Delete">${icon("trash")}</button>
           </td></tr>`).join("")}</tbody></table></div>`;
       const byId = new Map(products.map((p) => [String(p.id), p]));
       $$("[data-del]", list).forEach((b) => b.addEventListener("click", () => deleteProduct(byId.get(b.closest("tr").dataset.id), load)));
+      $$("[data-status]", list).forEach((b) => b.addEventListener("click", () => toggleStatus(byId.get(b.closest("tr").dataset.id), b, load)));
       $$("[data-dup]", list).forEach((b) => b.addEventListener("click", async () => {
         b.classList.add("is-loading");
         try { const { product } = await api("POST", `/api/admin/products/${b.closest("tr").dataset.id}/duplicate`); toast(`Created "${product.name}" as a draft.`); location.hash = `#/products/${product.id}`; }
@@ -380,6 +484,17 @@
     form.addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(load, e.target.type === "search" ? 250 : 0); });
     form.addEventListener("submit", (e) => { e.preventDefault(); load(); });
     await load();
+  }
+
+  async function toggleStatus(p, btn, after) {
+    const next = p.status === "active" ? "draft" : "active";
+    if (btn) btn.classList.add("is-loading");
+    try {
+      const { product } = await api("PATCH", `/api/admin/products/${p.id}`, { status: next });
+      toast(next === "active" ? `"${product.name}" is now live on the store.` : `"${product.name}" moved to Draft and hidden from the store.`);
+      refreshCounts();
+      after(product);
+    } catch (err) { toast(err.message, "error"); if (btn) btn.classList.remove("is-loading"); }
   }
 
   async function deleteProduct(p, after) {
@@ -399,7 +514,10 @@
     await loadCategories();
     let product = null;
     if (id) product = (await api("GET", `/api/admin/products/${id}`)).product;
-    const p = product || { name: "", brand: "", subtitle: "", short_description: "", description_html: "", price: null, sale_enabled: false, sale_price: null, status: "draft", stock_quantity: null, availability: "in_stock", featured: false, category_id: null, images: [] };
+    const presetCat = !product && Number(sessionStorage.getItem("naz-admin-newcat")) || null;
+    sessionStorage.removeItem("naz-admin-newcat");
+    const p = product || { name: "", brand: "", subtitle: "", short_description: "", description_html: "", price: null, sale_enabled: false, sale_price: null, status: "draft", stock_quantity: null, availability: "in_stock", featured: false, category_id: presetCat, images: [] };
+    const catOptions = (sel) => `<option value="">No category</option>${state.categories.map((c) => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}${c.status === "draft" ? " (Draft — hidden on store)" : ""}</option>`).join("")}<option value="__new">+ Add new category…</option>`;
     document.title = `${product ? "Edit " + product.name : "Add product"} · NAZ Admin`;
     const cur = esc(state.settings.currency);
     const tracked = p.stock_quantity != null;
@@ -453,10 +571,9 @@
             <section class="card">
               <div class="card__head"><div><h2>Images</h2><p>The first image is the main photo. JPG, PNG, WebP or GIF up to 5 MB each.</p></div><span class="muted" data-img-count></span></div>
               <div class="card__body">
-                <label class="dropzone" data-drop>
-                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="sr-only" data-file>
+                <button type="button" class="dropzone" data-drop>
                   ${icon("upload")}<strong>Click to upload or drag images here</strong><span>You can add several images at once. Preview them before saving.</span>
-                </label>
+                </button>
                 <div class="gallery" data-gallery></div>
                 <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" data-replace-file tabindex="-1" aria-hidden="true">
               </div>
@@ -502,7 +619,7 @@
               <div class="card__head"><h2>Category</h2><a class="btn btn--sm btn--ghost" href="#/categories">Manage</a></div>
               <div class="card__body">
                 <label class="sr-only" for="f-cat">Category</label>
-                <select class="select" id="f-cat" name="category_id"><option value="">No category</option>${state.categories.map((c) => `<option value="${c.id}" ${c.id === p.category_id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+                <select class="select" id="f-cat" name="category_id">${catOptions(p.category_id)}</select>
               </div>
             </section>
             <section class="card">
@@ -596,7 +713,6 @@
     // tiles: { kind: "existing"|"new", id?, url, alt, file?, replaceFile?, removed? }
     const tiles = (p.images || []).map((i) => ({ kind: "existing", id: i.id, url: i.url, alt: i.alt }));
     const gallery = $("[data-gallery]", form);
-    const fileInput = $("[data-file]", form);
     const replaceInput = $("[data-replace-file]", form);
     let replaceTarget = null;
     const MAX = 12, MAX_BYTES = 5 * 1024 * 1024, TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -625,23 +741,21 @@
           </div></figure>`;
       }).join("");
     }
-    function checkFile(f) {
-      if (!TYPES.includes(f.type)) { toast(`"${f.name}" isn't a JPG, PNG, WebP or GIF image.`, "error"); return false; }
-      if (f.size > MAX_BYTES) { toast(`"${f.name}" is larger than 5 MB.`, "error"); return false; }
-      return true;
-    }
-    function addFiles(list) {
-      const files = [...list].filter(checkFile);
+    const checkFile = (f) => { const problem = imageProblem(f); if (problem) toast(problem, "error"); return !problem; };
+    async function openUpload(initial) {
       const room = MAX - visibleTiles().length;
-      if (files.length > room) toast(`Only ${room} more image${room === 1 ? "" : "s"} can be added (maximum ${MAX}).`, "error");
-      files.slice(0, Math.max(room, 0)).forEach((f) => tiles.push({ kind: "new", file: f, preview: URL.createObjectURL(f), alt: "" }));
-      if (files.length) { setDirty(true); drawGallery(); }
+      if (room <= 0) { toast(`A product can have up to ${MAX} images. Remove one to add another.`, "error"); return; }
+      const files = await uploadImagesModal({ room, initial, title: "Upload product images" });
+      if (!files || !files.length) return;
+      files.forEach((f) => tiles.push({ kind: "new", file: f, preview: URL.createObjectURL(f), alt: "" }));
+      setDirty(true); drawGallery();
+      toast(`${files.length} image${files.length > 1 ? "s" : ""} added. Save the product to upload ${files.length > 1 ? "them" : "it"}.`);
     }
-    fileInput.addEventListener("change", () => { addFiles(fileInput.files); fileInput.value = ""; });
     const drop = $("[data-drop]", form);
+    drop.addEventListener("click", () => openUpload());
     ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));
     ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("is-over"); }));
-    drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
+    drop.addEventListener("drop", (e) => openUpload([...e.dataTransfer.files]));
     replaceInput.addEventListener("change", () => {
       const f = replaceInput.files[0];
       replaceInput.value = "";
@@ -651,6 +765,13 @@
       setDirty(true); drawGallery();
     });
     gallery.addEventListener("click", (e) => {
+      const img = e.target.closest(".tile__img");
+      if (img) {
+        const live = visibleTiles();
+        const t = tiles[Number(img.closest(".tile").dataset.i)];
+        if (!t.removed) imagePreview(live.map((x) => ({ url: x.preview || x.url, alt: x.alt, label: x.kind === "new" ? "New — not saved yet" : x.replaceFile ? "Replacement — not saved yet" : "" })), live.indexOf(t));
+        return;
+      }
       const b = e.target.closest("button[data-act]");
       if (!b) return;
       const i = Number(b.closest(".tile").dataset.i);
@@ -694,11 +815,21 @@
     drawPreview();
 
     /* --- inventory --- */
+    let lastCat = form.category_id.value;
+    form.category_id.addEventListener("change", async () => {
+      if (form.category_id.value !== "__new") { lastCat = form.category_id.value; return; }
+      form.category_id.value = lastCat;
+      const created = await categoryForm(null, { stay: true });
+      form.category_id.innerHTML = catOptions(created ? created.id : Number(lastCat) || null);
+      lastCat = form.category_id.value;
+      if (created) setDirty(true);
+    });
+
     const track = $("[data-track]", form);
     track.addEventListener("change", () => { $("[data-stock-field]", form).hidden = !track.checked; if (track.checked && form.stock_quantity.value === "") form.stock_quantity.value = "0"; setDirty(true); });
 
-    form.addEventListener("input", (e) => { if (!e.target.matches("[data-file], [data-replace-file]")) setDirty(true); });
-    form.addEventListener("change", (e) => { if (!e.target.matches("[data-file], [data-replace-file]")) setDirty(true); });
+    form.addEventListener("input", (e) => { if (!e.target.matches("[data-replace-file]")) setDirty(true); });
+    form.addEventListener("change", (e) => { if (!e.target.matches("[data-replace-file]")) setDirty(true); });
 
     if (product) $("[data-delete]", form).addEventListener("click", () => deleteProduct(product, () => { location.hash = "#/products"; }));
 
@@ -788,8 +919,77 @@
   }
 
   /* =====================================================================
+     Product details (read-only view)
+     ===================================================================== */
+  async function renderProductDetails(id) {
+    const { product: p } = await api("GET", `/api/admin/products/${id}`);
+    document.title = `${p.name} · NAZ Admin`;
+    const low = Number(state.settings.low_stock_threshold || 5);
+    const stockText = !p.in_stock ? "Out of stock" : p.stock_quantity == null ? "In stock (not tracked)" : `${p.stock_quantity} in stock${p.stock_quantity <= low ? " · low" : ""}`;
+    const live = p.status === "active" && (!p.category || p.category.status !== "draft");
+    view.innerHTML = `
+      <a class="crumb" href="#/products">${icon("back")}Products</a>
+      <div class="page-head">
+        <div><h1>${esc(p.name)} ${statusBadge(p)}${p.on_sale ? ` <span class="badge badge--sale">${p.discount_percent}% off</span>` : ""}</h1>
+          <p>${esc([p.brand, p.subtitle].filter(Boolean).join(" · ") || "No brand or subtitle")}</p></div>
+        <div class="page-head__actions">
+          ${live ? `<a class="btn" href="${storeUrl(p)}" target="_blank" rel="noopener">${icon("external")}View on store</a>` : ""}
+          <button class="btn" type="button" data-status>${icon(p.status === "active" ? "eyeoff" : "eye")}${p.status === "active" ? "Move to draft" : "Publish"}</button>
+          <button class="btn btn--danger" type="button" data-delete>${icon("trash")}Delete</button>
+          <a class="btn btn--primary" href="#/products/${p.id}">${icon("edit")}Edit product</a>
+        </div>
+      </div>
+      ${p.status === "active" && p.category && p.category.status === "draft" ? `<div class="alert alert--info">${icon("alert")}<span>This product is Active, but its category "${esc(p.category.name)}" is a Draft, so it is hidden from the store.</span></div>` : ""}
+      <div class="editor-grid">
+        <div>
+          <section class="card">
+            <div class="card__head"><div><h2>Images</h2><p>${p.images.length} image${p.images.length === 1 ? "" : "s"} · click to preview</p></div></div>
+            <div class="card__body">
+              ${p.images.length ? `<div class="detail-gallery">${p.images.map((im, i) => `<button type="button" class="detail-gallery__item ${i === 0 ? "is-main" : ""}" data-preview="${i}" aria-label="Preview image ${i + 1}"><img src="${esc(im.url)}" alt="${esc(im.alt)}" loading="lazy">${i === 0 ? '<span class="tile__tag tile__tag--main">Main</span>' : ""}</button>`).join("")}</div>`
+                : `<div class="empty empty--sm">${icon("image")}<h3>No images yet</h3><p>Add images so shoppers can see the product.</p><a class="btn" href="#/products/${p.id}">${icon("upload")}Add images</a></div>`}
+            </div>
+          </section>
+          <section class="card">
+            <div class="card__head"><div><h2>Description</h2><p>As shown on the product page</p></div></div>
+            <div class="card__body stack">
+              <div><p class="label">Short description</p><p class="${p.short_description ? "" : "muted"}">${esc(p.short_description) || "No short description."}</p></div>
+              <div class="divider"></div>
+              <div><p class="label">Detailed description</p>${p.description_html ? `<div class="rich-view">${p.description_html}</div>` : '<p class="muted">No detailed description.</p>'}</div>
+            </div>
+          </section>
+        </div>
+        <aside>
+          <section class="card"><div class="card__head"><h2>Pricing</h2><a class="btn btn--sm btn--ghost" href="#/sales">Sales</a></div><div class="card__body stack">
+            <div class="kv"><span>Original price</span><strong>${p.price != null ? esc(money(p.price)) : "Not set"}</strong></div>
+            <div class="kv"><span>Sale</span><strong>${p.on_sale ? `${esc(money(p.sale_price))} (${p.discount_percent}% off)` : "No discount"}</strong></div>
+            <div class="kv"><span>Store shows</span><strong>${p.price == null ? "Price to be announced" : p.on_sale ? esc(money(p.sale_price)) : esc(money(p.price))}</strong></div>
+          </div></section>
+          <section class="card"><div class="card__head"><h2>Inventory</h2></div><div class="card__body stack">
+            <div class="kv"><span>Stock</span><strong>${esc(stockText)}</strong></div>
+            <div class="kv"><span>Availability</span><strong>${p.availability === "in_stock" ? "Available to buy" : "Out of stock"}</strong></div>
+          </div></section>
+          <section class="card"><div class="card__head"><h2>Organisation</h2></div><div class="card__body stack">
+            <div class="kv"><span>Category</span><strong>${p.category ? `<a href="#/categories/${p.category.id}">${esc(p.category.name)}</a>` : "None"}</strong></div>
+            <div class="kv"><span>Featured on home</span><strong>${p.featured ? "Yes" : "No"}</strong></div>
+            <div class="kv"><span>Store link</span><strong>/product.html?p=${esc(p.slug)}</strong></div>
+            <div class="kv"><span>Created</span><strong>${esc(date(p.created_at))}</strong></div>
+            <div class="kv"><span>Last updated</span><strong>${esc(date(p.updated_at))}</strong></div>
+          </div></section>
+        </aside>
+      </div>`;
+    $$("[data-preview]", view).forEach((b) => b.addEventListener("click", () => imagePreview(p.images, Number(b.dataset.preview))));
+    $("[data-status]", view).addEventListener("click", (e) => toggleStatus(p, e.currentTarget, () => route()));
+    $("[data-delete]", view).addEventListener("click", () => deleteProduct(p, () => { location.hash = "#/products"; }));
+  }
+
+  /* =====================================================================
      Categories
      ===================================================================== */
+  const catThumb = (c) => c.image_url
+    ? `<img class="prod__img" src="${esc(c.image_url)}" alt="" loading="lazy">`
+    : `<span class="prod__img prod__img--empty">${icon("folder")}</span>`;
+  const catStatus = (c) => `<span class="badge badge--${c.status}">${c.status === "active" ? "Active" : "Draft"}</span>`;
+
   async function renderCategories() {
     document.title = "Categories · NAZ Admin";
     const cats = await loadCategories();
@@ -800,46 +1000,136 @@
       </div>
       <section class="card">
         ${cats.length ? `<div class="table-wrap"><table class="table table--cards">
-          <thead><tr><th>Name</th><th>Description</th><th class="num">Products</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th>Name</th><th>Description</th><th>Status</th><th class="num">Products</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
           <tbody>${cats.map((c) => `<tr data-id="${c.id}">
-            <td class="cell-main"><div class="prod"><span class="prod__img prod__img--empty">${icon("folder")}</span><div><span class="prod__name">${esc(c.name)}</span><span class="prod__sub">/${esc(c.slug)}</span></div></div></td>
+            <td class="cell-main"><div class="prod">${catThumb(c)}<div><a class="prod__name" href="#/categories/${c.id}">${esc(c.name)}</a><span class="prod__sub">/${esc(c.slug)}</span></div></div></td>
             <td data-label="Description" class="muted">${esc(c.description) || "—"}</td>
-            <td data-label="Products" class="num"><a href="#/products" data-filter-cat="${c.id}">${c.product_count}</a></td>
+            <td data-label="Status">${catStatus(c)}</td>
+            <td data-label="Products" class="num"><a href="#/categories/${c.id}">${c.product_count}</a></td>
             <td class="actions">
+              <a class="btn btn--sm btn--ghost" href="#/categories/${c.id}">View</a>
               <button class="btn btn--sm" type="button" data-edit>${icon("edit")}Edit</button>
               <button class="btn btn--sm btn--ghost btn--icon btn--danger" type="button" data-del aria-label="Delete ${esc(c.name)}" title="Delete">${icon("trash")}</button>
             </td></tr>`).join("")}</tbody></table></div>`
           : `<div class="empty">${icon("folder")}<h3>No categories yet</h3><p>Create a category such as "Pickles" or "Chutneys".</p><button class="btn btn--primary" type="button" data-add>${icon("plus")}Add category</button></div>`}
       </section>`;
     const byId = new Map(cats.map((c) => [String(c.id), c]));
-    $$("[data-filter-cat]", view).forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("naz-admin-cat", a.dataset.filterCat)));
     $$("[data-add]", view).forEach((b) => b.addEventListener("click", () => categoryForm(null)));
     $$("[data-edit]", view).forEach((b) => b.addEventListener("click", () => categoryForm(byId.get(b.closest("tr").dataset.id))));
-    $$("[data-del]", view).forEach((b) => b.addEventListener("click", async () => {
-      const c = byId.get(b.closest("tr").dataset.id);
-      const ok = await confirmDialog({
-        title: `Delete "${c.name}"?`,
-        text: c.product_count ? `${c.product_count} product${c.product_count > 1 ? "s" : ""} in this category will become uncategorised. The products themselves are not deleted.` : "This category has no products.",
-        confirmLabel: "Delete category",
-        onConfirm: () => api("DELETE", `/api/admin/categories/${c.id}`),
-      });
-      if (ok) { toast(`Category "${c.name}" was deleted.`); route(); }
-    }));
+    $$("[data-del]", view).forEach((b) => b.addEventListener("click", () => deleteCategory(byId.get(b.closest("tr").dataset.id), route)));
   }
 
-  async function categoryForm(c) {
-    const ok = await modal({
-      title: c ? "Edit category" : "Add category",
-      confirmLabel: c ? "Save changes" : "Add category",
-      body: `<div class="field"><label class="label" for="c-name">Name <span class="req">*</span></label><input class="input" id="c-name" name="name" maxlength="60" required value="${esc(c ? c.name : "")}"></div>
-             <div class="field"><label class="label" for="c-desc">Description <small>Optional</small></label><textarea class="textarea" id="c-desc" name="description" maxlength="300" rows="3">${esc(c ? c.description : "")}</textarea></div>`,
-      onConfirm: (form) => {
-        if (!form.name.value.trim()) throw new ApiError("Category name is required.", 400, "name");
-        const body = { name: form.name.value.trim(), description: form.description.value.trim() };
-        return c ? api("PUT", `/api/admin/categories/${c.id}`, body) : api("POST", "/api/admin/categories", body);
+  async function deleteCategory(c, after) {
+    const ok = await confirmDialog({
+      title: `Delete "${c.name}"?`,
+      text: c.product_count ? `${c.product_count} product${c.product_count > 1 ? "s" : ""} in this category will become uncategorised. The products themselves are not deleted.` : "This category has no products. This can't be undone.",
+      confirmLabel: "Delete category",
+      onConfirm: () => api("DELETE", `/api/admin/categories/${c.id}`),
+    });
+    if (ok) { toast(`Category "${c.name}" was deleted.`); refreshCounts(); after(); }
+  }
+
+  /** Add / edit category modal: name, description, image, status. Resolves to the saved category or false. */
+  async function categoryForm(c, { stay = false } = {}) {
+    let file = null, removeImage = false;
+    const saved = await modal({
+      title: c ? "Edit category" : "Add new category",
+      confirmLabel: c ? "Save category" : "Save category",
+      size: "md",
+      body: `<div class="field"><label class="label" for="c-name">Category name <span class="req">*</span></label><input class="input" id="c-name" name="name" maxlength="60" required value="${esc(c ? c.name : "")}" placeholder="e.g. Chutneys"></div>
+             <div class="field"><label class="label" for="c-desc">Description <small>Optional</small></label><textarea class="textarea" id="c-desc" name="description" maxlength="300" rows="3" placeholder="A short note about this category">${esc(c ? c.description : "")}</textarea></div>
+             <div class="field"><span class="label">Category image <small>Optional</small></span>
+               <div class="cat-image" data-cat-image>
+                 <div class="cat-image__preview" data-prev-box></div>
+                 <div class="cat-image__actions"><button type="button" class="btn btn--sm" data-choose>${icon("upload")}<span data-choose-label>Upload image</span></button><button type="button" class="btn btn--sm btn--ghost btn--danger" data-clear hidden>Remove</button><p class="hint">JPG, PNG, WebP or GIF up to 5 MB.</p></div>
+               </div></div>
+             <div class="field"><span class="label">Status</span>
+               <div class="segmented" role="radiogroup" aria-label="Category status">
+                 <label><input type="radio" name="status" value="active" ${!c || c.status === "active" ? "checked" : ""}><span>Active</span></label>
+                 <label><input type="radio" name="status" value="draft" ${c && c.status === "draft" ? "checked" : ""}><span>Draft</span></label>
+               </div><p class="hint" data-cat-hint></p></div>`,
+      onOpen: (form) => {
+        const box = $("[data-prev-box]", form), clear = $("[data-clear]", form);
+        const draw = () => {
+          const url = file ? file.preview : !removeImage && c && c.image_url ? c.image_url : null;
+          box.innerHTML = url ? `<img src="${esc(url)}" alt="">` : icon("image");
+          clear.hidden = !url;
+          $("[data-choose-label]", form).textContent = url ? "Replace image" : "Upload image";
+        };
+        const hint = () => { $("[data-cat-hint]", form).textContent = form.status.value === "active" ? "Products in this category can appear on the store." : "Products in a Draft category are hidden from the store."; };
+        form.addEventListener("change", (e) => { if (e.target.name === "status") hint(); });
+        $("[data-choose]", form).addEventListener("click", () => {
+          // A second modal would replace this one, so use a plain file picker here and preview inline.
+          const input = document.createElement("input");
+          input.type = "file"; input.accept = IMAGE_TYPES.join(",");
+          input.addEventListener("change", () => {
+            const f = input.files[0];
+            if (!f) return;
+            const problem = imageProblem(f);
+            if (problem) { toast(problem, "error"); return; }
+            if (file) URL.revokeObjectURL(file.preview);
+            file = { file: f, preview: URL.createObjectURL(f) };
+            removeImage = false; draw();
+          });
+          input.click();
+        });
+        clear.addEventListener("click", () => { if (file) { URL.revokeObjectURL(file.preview); file = null; } else removeImage = true; draw(); });
+        draw(); hint();
+      },
+      onConfirm: async (form) => {
+        const name = form.name.value.trim();
+        if (!name) throw new ApiError("Category name is required.", 400, "name");
+        if (name.length > 60) throw new ApiError("Category name must be 60 characters or fewer.", 400, "name");
+        const body = { name, description: form.description.value.trim(), status: form.status.value };
+        let { category } = c ? await api("PUT", `/api/admin/categories/${c.id}`, body) : await api("POST", "/api/admin/categories", body);
+        try {
+          if (file) { const fd = new FormData(); fd.append("image", file.file); category = (await api("PUT", `/api/admin/categories/${category.id}/image`, fd)).category; }
+          else if (removeImage && c && c.image_url) category = (await api("DELETE", `/api/admin/categories/${category.id}/image`)).category;
+        } catch (err) { toast(`Category saved, but the image couldn't be uploaded: ${err.message}`, "error"); }
+        return category;
       },
     });
-    if (ok) { toast(c ? "Category updated." : "Category added."); route(); }
+    if (file) URL.revokeObjectURL(file.preview);
+    if (saved) {
+      toast(c ? `Category "${saved.name}" updated.` : `Category "${saved.name}" added. You can now choose it for products.`);
+      await loadCategories();
+      refreshCounts();
+      if (!stay) route();
+    }
+    return saved;
+  }
+
+  async function renderCategoryDetails(id) {
+    const { category: c, products } = await api("GET", `/api/admin/categories/${id}`);
+    document.title = `${c.name} · Categories · NAZ Admin`;
+    view.innerHTML = `
+      <a class="crumb" href="#/categories">${icon("back")}Categories</a>
+      <div class="page-head">
+        <div class="cat-head">${c.image_url ? `<img class="cat-head__img" src="${esc(c.image_url)}" alt="">` : `<span class="cat-head__img prod__img--empty">${icon("folder")}</span>`}
+          <div><h1>${esc(c.name)} ${catStatus(c)}</h1><p>${esc(c.description) || "No description."}</p></div></div>
+        <div class="page-head__actions">
+          <button class="btn btn--danger" type="button" data-del>${icon("trash")}Delete</button>
+          <button class="btn" type="button" data-edit>${icon("edit")}Edit category</button>
+          <a class="btn btn--primary" href="#/products/new" data-new>${icon("plus")}Add product</a>
+        </div>
+      </div>
+      ${c.status === "draft" ? `<div class="alert alert--info">${icon("alert")}<span>This category is a Draft, so its products are hidden from the store. Edit the category and set it to Active to show them.</span></div>` : ""}
+      <div class="stats stats--3">
+        <div class="card stat"><div class="stat__top"><span class="stat__label">Products</span><span class="stat__icon">${icon("box")}</span></div><span class="stat__value">${c.product_count}</span><span class="stat__meta">In this category</span></div>
+        <div class="card stat"><div class="stat__top"><span class="stat__label">Active</span><span class="stat__icon stat__icon--navy">${icon("eye")}</span></div><span class="stat__value">${c.active_count}</span><span class="stat__meta">${c.status === "active" ? "Visible on the store" : "Hidden while category is Draft"}</span></div>
+        <div class="card stat"><div class="stat__top"><span class="stat__label">On sale</span><span class="stat__icon stat__icon--gold">${icon("tag")}</span></div><span class="stat__value">${products.filter((p) => p.on_sale).length}</span><span class="stat__meta">With an active discount</span></div>
+      </div>
+      <section class="card">
+        <div class="card__head"><div><h2>Products in this category</h2><p>/${esc(c.slug)} · updated ${esc(date(c.updated_at || c.created_at))}</p></div></div>
+        ${products.length ? `<div class="table-wrap"><table class="table table--cards">
+          <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>${products.map((p) => `<tr><td class="cell-main">${productName(p)}</td><td data-label="Price">${priceCell(p)}</td><td data-label="Stock">${stockCell(p)}</td><td data-label="Status">${statusBadge(p)}</td>
+            <td class="actions"><a class="btn btn--sm" href="#/products/${p.id}">${icon("edit")}Edit</a></td></tr>`).join("")}</tbody></table></div>`
+          : `<div class="empty">${icon("box")}<h3>No products in this category</h3><p>Choose this category when you add or edit a product.</p><a class="btn btn--primary" href="#/products/new" data-new>${icon("plus")}Add product</a></div>`}
+      </section>`;
+    $$("[data-new]", view).forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("naz-admin-newcat", String(c.id))));
+    $("[data-edit]", view).addEventListener("click", () => categoryForm(c));
+    $("[data-del]", view).addEventListener("click", () => deleteCategory(c, () => { location.hash = "#/categories"; }));
   }
 
   /* =====================================================================
@@ -849,82 +1139,144 @@
     document.title = "Sales & Discounts · NAZ Admin";
     const { products } = await api("GET", "/api/admin/products?sort=name");
     const onSale = products.filter((p) => p.on_sale);
-    const cur = esc(state.settings.currency);
+    const showSale = sessionStorage.getItem("naz-admin-sales") !== "all";
     view.innerHTML = `
       <div class="page-head">
-        <div><h1>Sales &amp; Discounts</h1><p>Turn sales on or off and set discounted prices. Sale badges appear on the store automatically.</p></div>
+        <div><h1>Sales &amp; Discounts</h1><p>Apply discounts to products. Sale prices and "% OFF" badges appear on the store automatically.</p></div>
+        <div class="page-head__actions"><button class="btn btn--primary" type="button" data-create ${products.length ? "" : "disabled"}>${icon("plus")}Create discount</button></div>
       </div>
-      <div class="stats">
+      <div class="stats stats--3">
         <div class="card stat"><div class="stat__top"><span class="stat__label">On sale now</span><span class="stat__icon stat__icon--gold">${icon("tag")}</span></div><span class="stat__value">${onSale.length}</span><span class="stat__meta">of ${products.length} products</span></div>
         <div class="card stat"><div class="stat__top"><span class="stat__label">Biggest discount</span><span class="stat__icon stat__icon--gold">${icon("percent")}</span></div><span class="stat__value">${onSale.length ? Math.max(...onSale.map((p) => p.discount_percent)) + "%" : "—"}</span><span class="stat__meta">${onSale.length ? "Currently live" : "No active discounts"}</span></div>
+        <div class="card stat"><div class="stat__top"><span class="stat__label">Without a price</span><span class="stat__icon stat__icon--navy">${icon("alert")}</span></div><span class="stat__value">${products.filter((p) => p.price == null).length}</span><span class="stat__meta">Need a price before a sale</span></div>
       </div>
       <section class="card">
         <div class="toolbar">
           <div class="segmented" role="radiogroup" aria-label="Show">
-            <label><input type="radio" name="show" value="all" checked><span>All products</span></label>
-            <label><input type="radio" name="show" value="sale"><span>On sale</span></label>
+            <label><input type="radio" name="show" value="sale" ${showSale ? "checked" : ""}><span>On sale (${onSale.length})</span></label>
+            <label><input type="radio" name="show" value="all" ${showSale ? "" : "checked"}><span>All products (${products.length})</span></label>
           </div>
-          <span class="toolbar__count">Example: ${esc(money(49.99))} → ${esc(money(34.99))} = 30% OFF</span>
         </div>
-        ${products.length ? `<div class="table-wrap"><table class="table table--cards">
-          <thead><tr><th>Product</th><th>Original price</th><th>Sale</th><th>Sale price</th><th>Discount</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
-          <tbody>${products.map((p) => `<tr data-id="${p.id}" data-on="${p.on_sale ? 1 : 0}">
-            <td class="cell-main">${productName(p)}</td>
-            <td data-label="Original price"><div class="inline-money"><div class="input-group"><span class="input-group__prefix">${cur}</span><input class="input" name="price" inputmode="decimal" aria-label="Original price for ${esc(p.name)}" value="${esc(p.price ?? "")}" placeholder="0.00"></div></div></td>
-            <td data-label="Sale"><label class="switch"><input type="checkbox" name="sale_enabled" aria-label="Sale on for ${esc(p.name)}" ${p.sale_enabled ? "checked" : ""}><span class="switch__track"></span></label></td>
-            <td data-label="Sale price"><div class="inline-money"><div class="input-group"><span class="input-group__prefix">${cur}</span><input class="input" name="sale_price" inputmode="decimal" aria-label="Sale price for ${esc(p.name)}" value="${esc(p.sale_price ?? "")}" placeholder="0.00"></div></div></td>
-            <td data-label="Discount"><div class="input-group input-group--action"><input class="input pct-input" name="pct" inputmode="numeric" aria-label="Discount percent for ${esc(p.name)}" placeholder="%"><span class="input-action" aria-hidden="true">%</span></div></td>
-            <td class="actions">
-              <button class="btn btn--sm btn--primary" type="button" data-save disabled>Save</button>
-              <button class="btn btn--sm btn--danger" type="button" data-remove ${p.sale_enabled ? "" : "hidden"}>Remove</button>
-            </td></tr>`).join("")}</tbody></table></div>`
-          : `<div class="empty">${icon("tag")}<h3>No products yet</h3><p>Add products first, then put them on sale here.</p><a class="btn btn--primary" href="#/products/new">${icon("plus")}Add product</a></div>`}
+        <div data-list></div>
       </section>`;
+    const list = $("[data-list]", view);
+    const draw = () => {
+      const all = $("input[name=show]:checked", view).value === "all";
+      sessionStorage.setItem("naz-admin-sales", all ? "all" : "sale");
+      const rows = all ? products : onSale;
+      if (!rows.length) {
+        list.innerHTML = all
+          ? `<div class="empty">${icon("box")}<h3>No products yet</h3><p>Add products first, then put them on sale here.</p><a class="btn btn--primary" href="#/products/new">${icon("plus")}Add product</a></div>`
+          : `<div class="empty">${icon("tag")}<h3>No products on sale</h3><p>Create a discount to show a sale price and "% OFF" badge on the store.</p><button class="btn btn--primary" type="button" data-create>${icon("plus")}Create discount</button></div>`;
+      } else {
+        list.innerHTML = `<div class="table-wrap"><table class="table table--cards">
+          <thead><tr><th>Product</th><th>Original price</th><th>Sale price</th><th>Discount</th><th>Status</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>${rows.map((p) => `<tr data-id="${p.id}">
+            <td class="cell-main">${productName(p)}</td>
+            <td data-label="Original price">${p.price != null ? `<span class="price">${esc(money(p.price))}</span>` : '<span class="muted">Not set</span>'}</td>
+            <td data-label="Sale price">${p.on_sale ? `<span class="price price--sale">${esc(money(p.sale_price))}</span>` : '<span class="muted">—</span>'}</td>
+            <td data-label="Discount">${p.on_sale ? `<span class="sale-off">${p.discount_percent}% OFF</span>` : '<span class="muted">—</span>'}</td>
+            <td data-label="Status">${p.on_sale ? '<span class="badge badge--sale">On sale</span>' : '<span class="badge badge--draft">No sale</span>'}</td>
+            <td class="actions">
+              <button class="btn btn--sm ${p.on_sale ? "" : "btn--primary"}" type="button" data-apply>${p.on_sale ? `${icon("edit")}Edit discount` : `${icon("percent")}Apply discount`}</button>
+              ${p.on_sale ? '<button class="btn btn--sm btn--danger" type="button" data-remove>Remove</button>' : ""}
+            </td></tr>`).join("")}</tbody></table></div>`;
+      }
+      const byId = new Map(products.map((p) => [String(p.id), p]));
+      $$("[data-apply]", list).forEach((b) => b.addEventListener("click", () => discountModal(products, byId.get(b.closest("tr").dataset.id))));
+      $$("[data-remove]", list).forEach((b) => b.addEventListener("click", () => removeDiscount(byId.get(b.closest("tr").dataset.id))));
+      $$("[data-create]", list).forEach((b) => b.addEventListener("click", () => discountModal(products, null)));
+    };
+    $$("input[name=show]", view).forEach((r) => r.addEventListener("change", draw));
+    $$(".page-head [data-create]", view).forEach((b) => b.addEventListener("click", () => discountModal(products, null)));
+    draw();
+  }
 
-    $$("input[name=show]", view).forEach((r) => r.addEventListener("change", () => {
-      const only = $("input[name=show]:checked", view).value === "sale";
-      $$("tbody tr", view).forEach((tr) => { tr.hidden = only && tr.dataset.on !== "1"; });
-    }));
-
-    $$("tbody tr", view).forEach((tr) => {
-      const f = (n) => $(`[name=${n}]`, tr);
-      const save = $("[data-save]", tr);
-      const syncPct = () => { const d = pct(cleanMoney(f("price").value), cleanMoney(f("sale_price").value)); if (document.activeElement !== f("pct")) f("pct").value = d || ""; };
-      const mark = () => { save.disabled = false; tr.querySelectorAll(".is-invalid").forEach((x) => x.classList.remove("is-invalid")); };
-      f("price").addEventListener("input", () => { syncPct(); mark(); });
-      f("sale_price").addEventListener("input", () => { syncPct(); mark(); });
-      f("sale_enabled").addEventListener("change", mark);
-      f("pct").addEventListener("input", () => {
-        const price = Number(cleanMoney(f("price").value)), d = Number(f("pct").value);
-        if (price > 0 && d > 0 && d < 100) { f("sale_price").value = (Math.round(price * (100 - d)) / 100).toFixed(2); mark(); }
-      });
-      syncPct();
-      const submit = async (body, btn, msg) => {
-        btn.classList.add("is-loading");
-        try {
-          const { product } = await api("PATCH", `/api/admin/products/${tr.dataset.id}`, body);
-          f("price").value = product.price ?? ""; f("sale_price").value = product.sale_price ?? ""; f("sale_enabled").checked = product.sale_enabled;
-          syncPct(); save.disabled = true;
-          tr.dataset.on = product.on_sale ? "1" : "0";
-          $("[data-remove]", tr).hidden = !product.sale_enabled;
-          $(".cell-main", tr).innerHTML = productName(product);
-          toast(msg(product));
-          refreshCounts();
-        } catch (err) {
-          const input = err.field && f(err.field);
-          if (input) input.classList.add("is-invalid");
-          toast(err.message, "error");
-        } finally { btn.classList.remove("is-loading"); }
-      };
-      save.addEventListener("click", () => {
-        const price = cleanMoney(f("price").value), sale = cleanMoney(f("sale_price").value);
-        if (price && !MONEY_RE.test(price)) { f("price").classList.add("is-invalid"); return toast("Original price must be a valid amount, e.g. 49.99.", "error"); }
-        if (f("sale_enabled").checked && (!sale || !MONEY_RE.test(sale))) { f("sale_price").classList.add("is-invalid"); return toast("Enter a valid sale price.", "error"); }
-        submit({ price, sale_enabled: f("sale_enabled").checked, sale_price: sale }, save,
-          (p) => (p.on_sale ? `${p.name} is on sale: ${p.discount_percent}% off.` : `${p.name} saved.`));
-      });
-      $("[data-remove]", tr).addEventListener("click", (e) => submit({ sale_enabled: false, sale_price: "" }, e.currentTarget, (p) => `Discount removed from ${p.name}.`));
+  /** Create / edit discount: choose product, set original price, sale price or %, live preview. */
+  async function discountModal(products, product) {
+    const cur = esc(state.settings.currency);
+    const options = products.map((p) => `<option value="${p.id}" ${product && p.id === product.id ? "selected" : ""}>${esc(p.name)}${p.on_sale ? ` — on sale (${p.discount_percent}% off)` : ""}</option>`).join("");
+    const saved = await modal({
+      title: product && product.on_sale ? "Edit discount" : "Apply discount",
+      text: "The store shows the original price crossed out, the sale price and a \"% OFF\" badge.",
+      confirmLabel: product && product.on_sale ? "Save discount" : "Apply discount",
+      size: "md",
+      body: `<div class="field"><label class="label" for="d-prod">Product <span class="req">*</span></label>
+               <select class="select" id="d-prod" name="product" ${product ? "disabled" : ""}>${product ? "" : '<option value="">Choose a product…</option>'}${options}</select></div>
+             <div class="field"><label class="label" for="d-price">Original price <span class="req">*</span></label>
+               <div class="input-group"><span class="input-group__prefix">${cur}</span><input class="input" id="d-price" name="price" inputmode="decimal" placeholder="0.00"></div>
+               <p class="hint">Changing this also updates the product's regular price.</p></div>
+             <div class="field"><span class="label">Discount type</span>
+               <div class="segmented" role="radiogroup" aria-label="Discount type">
+                 <label><input type="radio" name="type" value="pct" checked><span>Percentage</span></label>
+                 <label><input type="radio" name="type" value="price"><span>Sale price</span></label>
+               </div></div>
+             <div class="field" data-type="pct"><label class="label" for="d-pct">Discount percentage <span class="req">*</span></label>
+               <div class="input-group input-group--action"><input class="input" id="d-pct" name="pct" inputmode="numeric" placeholder="e.g. 30"><span class="input-action" aria-hidden="true">%</span></div></div>
+             <div class="field" data-type="price" hidden><label class="label" for="d-sale">Sale price <span class="req">*</span></label>
+               <div class="input-group"><span class="input-group__prefix">${cur}</span><input class="input" id="d-sale" name="sale_price" inputmode="decimal" placeholder="0.00"></div></div>
+             <div class="discount-preview" data-preview></div>`,
+      onOpen: (form) => {
+        const pv = $("[data-preview]", form);
+        const current = () => products.find((p) => String(p.id) === String(product ? product.id : form.product.value));
+        const fill = () => {
+          const p = current();
+          form.price.value = p && p.price != null ? p.price : "";
+          form.sale_price.value = p && p.on_sale ? p.sale_price : "";
+          form.pct.value = p && p.on_sale ? p.discount_percent : "";
+          calc();
+        };
+        const salePrice = () => {
+          const price = Number(cleanMoney(form.price.value));
+          if (form.type.value === "pct") {
+            const d = Number(form.pct.value);
+            return price > 0 && d > 0 && d < 100 ? (Math.round(price * (100 - d)) / 100).toFixed(2) : "";
+          }
+          return cleanMoney(form.sale_price.value);
+        };
+        const calc = () => {
+          $$("[data-type]", form).forEach((f) => { f.hidden = f.dataset.type !== form.type.value; });
+          const price = cleanMoney(form.price.value), sale = salePrice();
+          if (!current()) { pv.innerHTML = "<span>Choose a product to see the sale price preview.</span>"; return; }
+          if (!MONEY_RE.test(price) || Number(price) === 0) { pv.innerHTML = "<span>Enter the original price first.</span>"; return; }
+          if (!sale || !MONEY_RE.test(sale)) { pv.innerHTML = "<span>Enter a discount to see the sale price.</span>"; return; }
+          if (Number(sale) >= Number(price)) { pv.innerHTML = "<span>The sale price must be lower than the original price.</span>"; return; }
+          pv.innerHTML = `<span>Store shows <s>${esc(money(price))}</s> <strong>${esc(money(sale))}</strong></span><span class="sale-off">${pct(price, sale)}% OFF</span>`;
+        };
+        form.addEventListener("input", calc);
+        form.addEventListener("change", (e) => { if (e.target.name === "product") fill(); else calc(); });
+        fill();
+      },
+      onConfirm: async (form) => {
+        const p = products.find((x) => String(x.id) === String(product ? product.id : form.product.value));
+        if (!p) throw new ApiError("Choose a product.", 400, "product");
+        const price = cleanMoney(form.price.value);
+        if (!price || !MONEY_RE.test(price) || Number(price) === 0) throw new ApiError("Enter a valid original price, e.g. 49.99.", 400, "price");
+        let sale;
+        if (form.type.value === "pct") {
+          const d = Number(form.pct.value);
+          if (!Number.isFinite(d) || !Number.isInteger(d) || d < 1 || d > 99) throw new ApiError("Discount must be a whole number from 1 to 99.", 400, "pct");
+          sale = (Math.round(Number(price) * (100 - d)) / 100).toFixed(2);
+        } else {
+          sale = cleanMoney(form.sale_price.value);
+          if (!sale || !MONEY_RE.test(sale)) throw new ApiError("Enter a valid sale price, e.g. 34.99.", 400, "sale_price");
+        }
+        if (Number(sale) <= 0) throw new ApiError("The discount is too large: the sale price must be more than zero.", 400, form.type.value === "pct" ? "pct" : "sale_price");
+        if (Number(sale) >= Number(price)) throw new ApiError("The sale price must be lower than the original price.", 400, form.type.value === "pct" ? "pct" : "sale_price");
+        return (await api("PATCH", `/api/admin/products/${p.id}`, { price, sale_enabled: true, sale_price: sale })).product;
+      },
     });
+    if (saved) { toast(`${saved.name} is on sale: ${saved.discount_percent}% off.`); refreshCounts(); route(); }
+  }
+
+  async function removeDiscount(p) {
+    const ok = await confirmDialog({
+      title: "Remove discount?",
+      text: `"${p.name}" will go back to its original price of ${money(p.price)} and the sale badge will be removed from the store.`,
+      confirmLabel: "Remove discount",
+      onConfirm: () => api("PATCH", `/api/admin/products/${p.id}`, { sale_enabled: false, sale_price: "" }),
+    });
+    if (ok) { toast(`Discount removed from ${p.name}.`); refreshCounts(); route(); }
   }
 
   /* =====================================================================
@@ -933,64 +1285,93 @@
   async function renderSettings() {
     document.title = "Settings · NAZ Admin";
     const { settings, admin } = await api("GET", "/api/admin/settings");
+    const pw = (id, name, label, ac, extra = "") => `<div class="field"><label class="label" for="${id}">${label}${extra}</label>
+      <div class="input-group input-group--action"><input class="input" id="${id}" name="${name}" type="password" autocomplete="${ac}"><button type="button" class="input-action" data-toggle-pw="${id}" aria-label="Show password" aria-pressed="false">${icon("eye")}</button></div></div>`;
     view.innerHTML = `
-      <div class="page-head"><div><h1>Settings</h1><p>Store preferences and your admin account.</p></div></div>
+      <div class="page-head"><div><h1>Settings</h1><p>Store preferences, your admin profile and password.</p></div></div>
       <div class="editor-grid">
         <div>
           <form class="card" data-store novalidate>
-            <div class="card__head"><div><h2>Store</h2><p>Used across the admin panel and storefront.</p></div></div>
+            <div class="card__head"><div><h2>General settings</h2><p>Used across the admin panel and storefront.</p></div></div>
             <div class="card__body">
               <div class="row">
                 <div class="field"><label class="label" for="s-name">Store name <span class="req">*</span></label><input class="input" id="s-name" name="store_name" maxlength="60" value="${esc(settings.store_name)}"></div>
                 <div class="field"><label class="label" for="s-cur">Currency code <span class="req">*</span></label><input class="input" id="s-cur" name="currency" maxlength="3" value="${esc(settings.currency)}" placeholder="PKR"><p class="hint">3-letter code, e.g. PKR, USD, GBP. Prices on the store use this currency.</p></div>
               </div>
               <div class="field"><label class="label" for="s-low">Low stock alert</label><input class="input" id="s-low" name="low_stock_threshold" inputmode="numeric" value="${esc(settings.low_stock_threshold)}"><p class="hint">Flag products on the dashboard when stock is at or below this number.</p></div>
-              <div class="mt-16"><button class="btn btn--primary" type="submit">Save store settings</button></div>
+              <div class="mt-16"><button class="btn btn--primary" type="submit">Save general settings</button></div>
             </div>
           </form>
-          <form class="card" data-account novalidate>
-            <div class="card__head"><div><h2>Admin account</h2><p>Changing your password signs you out on other devices.</p></div></div>
+          <form class="card" data-profile novalidate>
+            <div class="card__head"><div><h2>Admin profile</h2><p>The email address you use to sign in and receive password reset links.</p></div></div>
             <div class="card__body">
-              <div class="field"><label class="label" for="a-email">Email address</label><input class="input" id="a-email" name="email" type="email" autocomplete="username" value="${esc(admin.email)}"></div>
+              <div class="field"><label class="label" for="a-email">Email address <span class="req">*</span></label><input class="input" id="a-email" name="email" type="email" autocomplete="username" value="${esc(admin.email)}"></div>
+              ${pw("a-cur1", "current_password", "Current password", "current-password", ' <span class="req">*</span>')}
+              <p class="hint">Enter your current password to confirm the change.</p>
+              <div class="mt-16"><button class="btn btn--primary" type="submit">Update profile</button></div>
+            </div>
+          </form>
+          <form class="card" data-password novalidate>
+            <div class="card__head"><div><h2>Change password</h2><p>Use at least 10 characters with letters and numbers. Other devices will be signed out.</p></div></div>
+            <div class="card__body">
+              ${pw("a-cur2", "current_password", "Current password", "current-password", ' <span class="req">*</span>')}
               <div class="row">
-                <div class="field"><label class="label" for="a-new">New password <small>Optional</small></label><input class="input" id="a-new" name="new_password" type="password" autocomplete="new-password"></div>
-                <div class="field"><label class="label" for="a-confirm">Confirm new password</label><input class="input" id="a-confirm" name="confirm" type="password" autocomplete="new-password"></div>
+                ${pw("a-new", "new_password", "New password", "new-password", ' <span class="req">*</span>')}
+                ${pw("a-confirm", "confirm", "Confirm new password", "new-password", ' <span class="req">*</span>')}
               </div>
-              <div class="field"><label class="label" for="a-cur">Current password <span class="req">*</span></label><input class="input" id="a-cur" name="current_password" type="password" autocomplete="current-password"><p class="hint">Required to save any change to your account.</p></div>
-              <div class="mt-16"><button class="btn btn--primary" type="submit">Update account</button></div>
+              <div class="mt-16"><button class="btn btn--primary" type="submit">Change password</button></div>
             </div>
           </form>
         </div>
         <aside><section class="card"><div class="card__head"><h2>Storefront</h2></div><div class="card__body stack">
-          <p class="muted">Products marked Active appear on the store as soon as they are saved. Drafts stay hidden.</p>
+          <p class="muted">Products marked Active appear on the store as soon as they are saved. Drafts, and products in Draft categories, stay hidden.</p>
           <a class="btn btn--block" href="/" target="_blank" rel="noopener">${icon("external")}Open storefront</a>
         </div></section></aside>
       </div>`;
-    const store = $("[data-store]", view);
-    store.addEventListener("submit", async (e) => {
+    $$("[data-toggle-pw]", view).forEach((b) => b.addEventListener("click", () => {
+      const input = document.getElementById(b.dataset.togglePw);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.setAttribute("aria-pressed", String(show));
+      b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      b.innerHTML = icon(show ? "eyeoff" : "eye");
+    }));
+    const submitWith = (form, fn) => form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = $("button[type=submit]", store);
-      btn.classList.add("is-loading");
-      try {
-        const out = await api("PUT", "/api/admin/settings", { store_name: store.store_name.value, currency: store.currency.value, low_stock_threshold: store.low_stock_threshold.value.trim() });
-        state.settings = out.settings;
-        store.currency.value = out.settings.currency;
-        toast("Store settings saved.");
-      } catch (err) { showFieldError(store, err); } finally { btn.classList.remove("is-loading"); }
+      const btn = $("button[type=submit]", form);
+      btn.classList.add("is-loading"); btn.disabled = true;
+      try { await fn(); } catch (err) { showFieldError(form, err); } finally { btn.classList.remove("is-loading"); btn.disabled = false; }
     });
-    const acc = $("[data-account]", view);
-    acc.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = $("button[type=submit]", acc);
-      if (acc.new_password.value && acc.new_password.value !== acc.confirm.value) return showFieldError(acc, new ApiError("The new passwords don't match.", 400, "confirm"));
-      if (!acc.current_password.value) return showFieldError(acc, new ApiError("Enter your current password to save changes.", 400, "current_password"));
-      btn.classList.add("is-loading");
-      try {
-        const out = await api("PUT", "/api/admin/account", { email: acc.email.value.trim(), current_password: acc.current_password.value, new_password: acc.new_password.value });
-        setUser(out.admin.email);
-        acc.current_password.value = acc.new_password.value = acc.confirm.value = "";
-        toast("Account updated.");
-      } catch (err) { showFieldError(acc, err); } finally { btn.classList.remove("is-loading"); }
+    const store = $("[data-store]", view);
+    submitWith(store, async () => {
+      if (!store.store_name.value.trim()) throw new ApiError("Store name is required.", 400, "store_name");
+      if (!/^[A-Za-z]{3}$/.test(store.currency.value.trim())) throw new ApiError("Enter a 3-letter currency code, e.g. PKR.", 400, "currency");
+      if (!/^\d{1,6}$/.test(store.low_stock_threshold.value.trim())) throw new ApiError("Low stock alert must be a whole number.", 400, "low_stock_threshold");
+      const out = await api("PUT", "/api/admin/settings", { store_name: store.store_name.value, currency: store.currency.value, low_stock_threshold: store.low_stock_threshold.value.trim() });
+      state.settings = out.settings;
+      store.currency.value = out.settings.currency;
+      toast("General settings saved.");
+    });
+    const prof = $("[data-profile]", view);
+    submitWith(prof, async () => {
+      const email = prof.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ApiError("Enter a valid email address.", 400, "email");
+      if (!prof.current_password.value) throw new ApiError("Enter your current password to save changes.", 400, "current_password");
+      const out = await api("PUT", "/api/admin/account", { email, current_password: prof.current_password.value });
+      setUser(out.admin.email);
+      prof.current_password.value = "";
+      toast("Profile updated.");
+    });
+    const pwf = $("[data-password]", view);
+    submitWith(pwf, async () => {
+      if (!pwf.current_password.value) throw new ApiError("Enter your current password.", 400, "current_password");
+      const np = pwf.new_password.value;
+      if (np.length < 10 || !/[A-Za-z]/.test(np) || !/\d/.test(np)) throw new ApiError("Use at least 10 characters with letters and numbers.", 400, "new_password");
+      if (np !== pwf.confirm.value) throw new ApiError("The new passwords don't match.", 400, "confirm");
+      if (np === pwf.current_password.value) throw new ApiError("Choose a password that is different from your current one.", 400, "new_password");
+      await api("PUT", "/api/admin/account", { email: state.email, current_password: pwf.current_password.value, new_password: np });
+      pwf.reset();
+      toast("Password changed. Other devices have been signed out.");
     });
   }
 

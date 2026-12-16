@@ -187,13 +187,37 @@ router.put("/products/:id/images/order", (req, res) => {
 });
 
 /* ---------- categories ---------- */
+const CATEGORY_SELECT = `SELECT c.*, COUNT(p.id) AS product_count,
+  SUM(CASE WHEN p.status = 'active' THEN 1 ELSE 0 END) AS active_count
+  FROM categories c LEFT JOIN products p ON p.category_id = c.id`;
+function categoryOut(row) {
+  if (!row) return null;
+  const { image_path, ...rest } = row;
+  return { ...rest, active_count: row.active_count || 0, image_url: image_path ? "/" + image_path : null };
+}
+const getCategory = (id) => categoryOut(db.prepare(`${CATEGORY_SELECT} WHERE c.id = ? GROUP BY c.id`).get(id));
+
 router.get("/categories", (req, res) => {
-  res.json({ categories: db.prepare(`SELECT c.*, COUNT(p.id) AS product_count FROM categories c
-    LEFT JOIN products p ON p.category_id = c.id GROUP BY c.id ORDER BY c.name COLLATE NOCASE`).all() });
+  res.json({ categories: db.prepare(`${CATEGORY_SELECT} GROUP BY c.id ORDER BY c.name COLLATE NOCASE`).all().map(categoryOut) });
 });
 
-function readCategory(body) {
-  return { name: C.str(body.name, 60, "Category name", { required: true }), description: C.str(body.description, 300, "Description") };
+router.get("/categories/:id", (req, res) => {
+  const id = intId(req.params.id);
+  const category = id && getCategory(id);
+  if (!category) return res.status(404).json({ error: "Category not found." });
+  const rows = db.prepare(`${C.PRODUCT_SELECT} WHERE p.category_id = ? ORDER BY p.name COLLATE NOCASE`).all(id);
+  const imgs = C.imagesFor(rows.map((r) => r.id));
+  res.json({ category, products: rows.map((r) => C.serialize(r, imgs.get(r.id), { admin: true })) });
+});
+
+function readCategory(body, existing) {
+  const status = body.status === undefined && existing ? existing.status : body.status || "active";
+  if (!["active", "draft"].includes(status)) throw new C.ValidationError("Status must be Active or Draft.", "status");
+  return {
+    name: C.str(body.name, 60, "Category name", { required: true }),
+    description: C.str(body.description, 300, "Description"),
+    status,
+  };
 }
 function nameTaken(name, exceptId) {
   return db.prepare("SELECT 1 FROM categories WHERE name = ? COLLATE NOCASE AND id IS NOT ?").get(name, exceptId ?? null);
@@ -202,25 +226,48 @@ function nameTaken(name, exceptId) {
 router.post("/categories", (req, res) => {
   const c = readCategory(req.body);
   if (nameTaken(c.name)) return res.status(400).json({ error: "A category with this name already exists.", field: "name" });
-  const id = db.prepare("INSERT INTO categories (name, slug, description) VALUES (?, ?, ?)")
-    .run(c.name, C.uniqueSlug("categories", c.name), c.description).lastInsertRowid;
-  res.status(201).json({ category: db.prepare("SELECT * FROM categories WHERE id = ?").get(id) });
+  const id = db.prepare("INSERT INTO categories (name, slug, description, status, updated_at) VALUES (?, ?, ?, ?, datetime('now'))")
+    .run(c.name, C.uniqueSlug("categories", c.name), c.description, c.status).lastInsertRowid;
+  res.status(201).json({ category: getCategory(Number(id)) });
 });
 
 router.put("/categories/:id", (req, res) => {
   const id = intId(req.params.id);
-  if (!id || !db.prepare("SELECT 1 FROM categories WHERE id = ?").get(id)) return res.status(404).json({ error: "Category not found." });
-  const c = readCategory(req.body);
+  const existing = id && db.prepare("SELECT * FROM categories WHERE id = ?").get(id);
+  if (!existing) return res.status(404).json({ error: "Category not found." });
+  const c = readCategory(req.body, existing);
   if (nameTaken(c.name, id)) return res.status(400).json({ error: "A category with this name already exists.", field: "name" });
-  db.prepare("UPDATE categories SET name = ?, slug = ?, description = ? WHERE id = ?")
-    .run(c.name, C.uniqueSlug("categories", c.name, id), c.description, id);
-  res.json({ category: db.prepare("SELECT * FROM categories WHERE id = ?").get(id) });
+  db.prepare("UPDATE categories SET name = ?, slug = ?, description = ?, status = ?, updated_at = datetime('now') WHERE id = ?")
+    .run(c.name, C.uniqueSlug("categories", c.name, id), c.description, c.status, id);
+  res.json({ category: getCategory(id) });
+});
+
+router.put("/categories/:id/image", uploadOne, (req, res) => {
+  const id = intId(req.params.id);
+  const existing = id && db.prepare("SELECT * FROM categories WHERE id = ?").get(id);
+  if (!existing) return res.status(404).json({ error: "Category not found." });
+  if (!req.file) return res.status(400).json({ error: "Choose an image to upload." });
+  const newPath = C.storeImage(req.file, "categories");
+  db.prepare("UPDATE categories SET image_path = ?, updated_at = datetime('now') WHERE id = ?").run(newPath, id);
+  C.removeImageFile(existing.image_path);
+  res.json({ category: getCategory(id) });
+});
+
+router.delete("/categories/:id/image", (req, res) => {
+  const id = intId(req.params.id);
+  const existing = id && db.prepare("SELECT * FROM categories WHERE id = ?").get(id);
+  if (!existing) return res.status(404).json({ error: "Category not found." });
+  db.prepare("UPDATE categories SET image_path = NULL, updated_at = datetime('now') WHERE id = ?").run(id);
+  C.removeImageFile(existing.image_path);
+  res.json({ category: getCategory(id) });
 });
 
 router.delete("/categories/:id", (req, res) => {
   const id = intId(req.params.id);
-  const r = id ? db.prepare("DELETE FROM categories WHERE id = ?").run(id) : { changes: 0 }; // products become uncategorised
-  if (!r.changes) return res.status(404).json({ error: "Category not found." });
+  const existing = id && db.prepare("SELECT image_path FROM categories WHERE id = ?").get(id);
+  if (!existing) return res.status(404).json({ error: "Category not found." });
+  db.prepare("DELETE FROM categories WHERE id = ?").run(id); // products become uncategorised
+  C.removeImageFile(existing.image_path);
   res.json({ ok: true });
 });
 
