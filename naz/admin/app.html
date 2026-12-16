@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NAZ Admin</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/static/admin.css">
+</head>
+<body>
+<div class="shell" data-shell>
+  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+    <a class="sidebar__brand" href="#/dashboard">
+      <img src="/assets/naz-logo.png" alt="" width="40" height="40">
+      <div><strong>NAZ Admin</strong><span>Store manager</span></div>
+    </a>
+    <nav class="sidebar__nav" data-nav>
+      <p class="sidebar__label">Menu</p>
+      <a class="nav-link" href="#/dashboard" data-route="dashboard"><svg data-icon="grid"></svg>Dashboard</a>
+      <a class="nav-link" href="#/products" data-route="products"><svg data-icon="box"></svg>Products<span class="nav-link__count" data-count="products"></span></a>
+      <a class="nav-link" href="#/categories" data-route="categories"><svg data-icon="folder"></svg>Categories<span class="nav-link__count" data-count="categories"></span></a>
+      <a class="nav-link" href="#/sales" data-route="sales"><svg data-icon="tag"></svg>Sales &amp; Discounts<span class="nav-link__count" data-count="sales"></span></a>
+      <a class="nav-link" href="#/settings" data-route="settings"><svg data-icon="settings"></svg>Settings</a>
+    </nav>
+    <div class="sidebar__foot">
+      <a class="nav-link" href="/" target="_blank" rel="noopener"><svg data-icon="external"></svg>View store</a>
+      <button class="nav-link nav-link--logout" type="button" data-logout><svg data-icon="logout"></svg>Logout</button>
+    </div>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" data-nav-open><svg data-icon="menu"></svg></button>
+      <form class="topbar__search" role="search" data-global-search>
+        <svg data-icon="search"></svg>
+        <label class="sr-only" for="global-search">Search products</label>
+        <input class="input" id="global-search" type="search" placeholder="Search products…" autocomplete="off">
+      </form>
+      <div class="topbar__spacer"></div>
+      <a class="btn btn--primary" href="#/products/new"><svg data-icon="plus"></svg><span>Add product</span></a>
+      <div class="user"><span class="user__avatar" data-avatar></span><span class="user__email" data-email></span></div>
+    </header>
+    <main class="page" id="view" tabindex="-1"><div class="loader"></div></main>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" data-toasts></div>
+<div data-modal-root></div>
+<script src="/admin/static/app.js"></script>
+</body>
+</html>

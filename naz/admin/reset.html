@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Choose a new password · NAZ Admin</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/static/admin.css">
+</head>
+<body>
+<main class="auth">
+  <section class="auth__panel">
+    <div class="auth__inner">
+      <a class="auth__brand" href="/" aria-label="Back to the NAZ store">
+        <img src="/assets/naz-logo.png" alt="" width="48" height="48">
+        <div><strong>NAZ Admin</strong><span>Natural Authentic Zaiqa</span></div>
+      </a>
+      <h1>Choose a new password</h1>
+      <p class="auth__lead">Use at least 10 characters with letters and numbers.</p>
+      <div class="alert alert--error" role="alert" data-alert hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><span data-alert-text></span></div>
+      <div class="alert alert--success" role="status" data-done hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your password has been changed. <a href="/admin/login">Sign in</a></span></div>
+      <form data-form="reset" novalidate>
+        <div class="field">
+          <label class="label" for="password">New password</label>
+          <div class="input-group input-group--action">
+            <input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+            <button type="button" class="input-action" data-toggle-pw="password" aria-label="Show password" aria-pressed="false"><svg data-eye viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="confirm">Confirm new password</label>
+          <div class="input-group input-group--action">
+            <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+            <button type="button" class="input-action" data-toggle-pw="confirm" aria-label="Show password" aria-pressed="false"><svg data-eye viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--lg btn--block mt-24" type="submit">Update password</button>
+      </form>
+      <p class="auth__foot"><a href="/admin/login">Back to sign in</a></p>
+    </div>
+  </section>
+  <div class="auth__art" aria-hidden="true">
+    <div class="auth__quote">
+      <strong>Your catalogue,<br>in one place.</strong>
+      <span>Manage products, prices, sales and images. Every change goes live on the NAZ store.</span>
+    </div>
+  </div>
+</main>
+<script src="/admin/static/auth.js"></script>
+</body>
+</html>

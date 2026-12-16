@@ -709,3 +709,60 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   .pd__actions .btn { flex: 1 1 180px; }
   .faq__body { padding-right: 0; }
 }
+
+/* =====================================================================
+   Catalogue additions (sale price, badges, stock, product grid)
+   Driven by the admin panel; uses the existing brand tokens.
+   ===================================================================== */
+.price-was { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 500; }
+.pd__price { flex-wrap: wrap; }
+.pd__price .price-was { font-size: 18px; order: 2; }
+.pd__price .pd__price-value { order: 1; }
+.pd__price .sale-badge { order: 3; }
+.product__price .price-was { display: block; font-size: 14px; margin-top: 6px; }
+.product__price .price-was + .product__price-value { margin-top: 0; }
+.product__price .sale-badge { margin-top: 8px; }
+.sale-badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 2px;
+  background: var(--gold); color: var(--green-ink);
+  font-family: var(--serif); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+}
+.sale-badge--sm { height: 20px; padding: 0 6px; font-size: 10px; vertical-align: middle; }
+.sale-flag {
+  position: absolute; top: 16px; right: 16px; z-index: 2; padding: 8px 12px; border-radius: 2px;
+  background: var(--gold); color: var(--green-ink);
+  font-family: var(--serif); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  pointer-events: none;
+}
+.product__stamp.is-sale { background: var(--gold); color: var(--green-ink); outline-color: var(--gold); font-size: 15px; }
+.stock-note { margin-top: 14px; font-size: 14px; font-weight: 700; letter-spacing: .04em; color: #a13a2c; }
+.stock-note--low { color: var(--gold-deep); }
+.btn:disabled, .btn.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.cart__total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+.cart__total strong { font-family: var(--serif); font-size: 20px; color: var(--green); }
+.cart__body .cart__line + .cart__line { margin-top: 20px; }
+.rich-text p + p, .rich-text p + ul, .rich-text ul + p, .rich-text p + ol, .rich-text ol + p { margin-top: 14px; }
+.rich-text ul, .rich-text ol { padding-left: 1.3em; margin-top: 14px; }
+.rich-text ul { list-style: disc; } .rich-text ol { list-style: decimal; }
+.rich-text li + li { margin-top: 6px; }
+.rich-text h3, .rich-text h4 { font-family: var(--serif); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-top: 22px; font-size: 22px; line-height: 1.2; }
+.rich-text h4 { font-size: 18px; }
+.rich-text strong { color: var(--ink); }
+.rich-text a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.rich-text blockquote { margin-top: 16px; padding-left: 16px; border-left: 3px solid var(--gold); }
+
+.more { background: var(--cream-soft); }
+.more__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+.more__card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.more__card:hover { border-color: var(--green); transform: translateY(-3px); }
+.more__img { position: relative; aspect-ratio: 1 / 1.05; background: var(--white); overflow: hidden; }
+.more__img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; transition: transform .6s var(--ease); }
+.more__card:hover .more__img img { transform: scale(1.04); }
+.more__soldout { position: absolute; left: 16px; bottom: 16px; padding: 6px 10px; background: var(--ink); color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.more__body { padding: 22px 24px 26px; border-top: 1px solid var(--line); flex: 1; }
+.more__name { font-family: var(--serif); font-weight: 800; letter-spacing: -0.03em; font-size: 24px; line-height: 1.15; margin-top: 6px; }
+.more__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 16px; }
+.more__price-value { font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--green); }
+.more__price .price-was { font-size: 15px; }
+.more__img img.is-cover { object-fit: cover; padding: 0; }
+[data-original-only][hidden], .pd__thumbs[hidden], .pd__gallery[hidden] { display: none !important; }
