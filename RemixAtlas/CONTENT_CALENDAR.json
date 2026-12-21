@@ -63,9 +63,13 @@
   }
  ],
  "channel": {
-  "handle": "@RemixAtlas",
-  "channel_id": "UCLRCd9dvQJqT9WLZxtWe68A",
-  "url": "https://www.youtube.com/@RemixAtlas",
-  "confirmed_by_owner": "2026-12-22"
+  "name": "Flagstruct",
+  "handle": "@Flagstruct (free when checked 2026-12-22; owner to claim)",
+  "channel_id": null,
+  "previous": {
+   "handle": "@RemixAtlas",
+   "channel_id": "UCLRCd9dvQJqT9WLZxtWe68A",
+   "status": "owner moving to a new channel"
+  }
  }
 }

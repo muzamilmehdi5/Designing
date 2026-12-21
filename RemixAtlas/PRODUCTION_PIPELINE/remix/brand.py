@@ -1,10 +1,10 @@
-"""Brand tokens for Remix Atlas. Keep every video, thumbnail and channel graphic on these values."""
+"""Brand tokens for Flagstruct (formerly Remix Atlas). Keep every video, thumbnail and channel graphic on these values."""
 import os
 from functools import lru_cache
 from PIL import ImageFont
 
 BRAND = {
-    "name": "Remix Atlas",
+    "name": "Flagstruct",
     "ink": (29, 35, 64),       # #1D2340 text, frames
     "cream": (255, 244, 224),  # #FFF4E0 background
     "coral": (255, 90, 78),    # #FF5A4E accent / subtitle pills

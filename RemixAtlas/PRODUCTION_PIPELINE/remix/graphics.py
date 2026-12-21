@@ -145,7 +145,7 @@ def banner(path):
     sx, sy = (W - 1546) // 2, (H - 423) // 2
     d = ImageDraw.Draw(im)
     f1 = font("black", 150)
-    t = "REMIX ATLAS"
+    t = "FLAGSTRUCT"
     tw = d.textlength(t, font=f1)
     d.text(((W - tw) / 2, sy + 10), t, font=f1, fill=BRAND["ink"])
     f2 = font("bold", 50)

@@ -4,7 +4,7 @@ One-time setup (by the channel owner — see CLAUDE.md "Authorizing YouTube"):
   1. Google Cloud Console -> new project -> enable "YouTube Data API v3" and "YouTube Analytics API".
   2. OAuth consent screen (External, add yourself as test user) -> Credentials -> OAuth client ID -> "Desktop app".
   3. Save the downloaded JSON as  ~/.config/remixatlas/client_secret.json   (never inside the repo)
-  4. python3 -m remix.youtube auth        (opens a browser; pick the *Remix Atlas* brand channel, not your personal one)
+  4. python3 -m remix.youtube auth        (opens a browser; pick the *Flagstruct* channel, not your personal one)
 Token is stored at ~/.config/remixatlas/token.json (outside git).
 
 Commands:
@@ -26,7 +26,7 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.force-ssl",
           "https://www.googleapis.com/auth/yt-analytics.readonly"]
 CAL = os.path.join(ROOT, "CONTENT_CALENDAR.json")
-CHANNEL_ID = "UCLRCd9dvQJqT9WLZxtWe68A"  # @RemixAtlas, confirmed by owner 2026-12-22
+CHANNEL_ID = None  # set to the new Flagstruct channel ID once the owner creates it (old @RemixAtlas: UCLRCd9dvQJqT9WLZxtWe68A)
 
 
 def creds():
@@ -77,8 +77,10 @@ def upload(vid):
     from googleapiclient.http import MediaFileUpload
     meta = json.load(open(os.path.join(ROOT, "SCRIPTS", vid + ".meta.json")))
     ch = whoami()["items"][0]
+    if not CHANNEL_ID:
+        raise SystemExit("CHANNEL_ID not set: record the new Flagstruct channel ID in remix/youtube.py first.")
     if ch["id"] != CHANNEL_ID:
-        raise SystemExit(f"Token controls '{ch['snippet']['title']}' ({ch['id']}), not Remix Atlas ({CHANNEL_ID}). Re-run auth and pick the right channel.")
+        raise SystemExit(f"Token controls '{ch['snippet']['title']}' ({ch['id']}), not Flagstruct ({CHANNEL_ID}). Re-run auth and pick the right channel.")
     body = {
         "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
                     "categoryId": meta.get("categoryId", "27"), "defaultLanguage": "en", "defaultAudioLanguage": "en"},

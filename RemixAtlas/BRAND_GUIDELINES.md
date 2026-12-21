@@ -1,7 +1,8 @@
-# Remix Atlas — brand guidelines
+# Flagstruct — brand guidelines (formerly Remix Atlas)
 
-**Name:** Remix Atlas
-**Preferred handle:** `@RemixAtlas` (fallbacks in order: `@RemixAtlasFlags`, `@TheRemixAtlas`, `@RemixAtlasTV`). Availability is **unverified**; YouTube shows it at channel creation.
+**Name:** Flagstruct (flag + construct)
+**Preferred handle:** `@Flagstruct`. It was free on 2026-12-22, and a YouTube channel search found no channel with this name. Fallbacks: `@FlagstructShorts`, `@Flagstruct.TV`.
+**Why renamed:** "Remix Atlas" collided with several "Atlas Remix" music channels and doesn't say "flags".
 **Tagline:** Every flag, rebuilt from something unexpected.
 **Promise:** Short, satisfying "guess it before it's finished" builds of world flags, made from playful materials, with one real fact per flag.
 

@@ -31,7 +31,7 @@ Answers (no peeking!):
 —
 How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
 
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+Flagstruct: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
 
 #guesstheflag #flagquiz #geography #shorts
 ```
@@ -66,7 +66,7 @@ Answers (no peeking!):
 —
 How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
 
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+Flagstruct: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
 
 #guesstheflag #flagquiz #geography #shorts
 ```
@@ -101,7 +101,7 @@ Answers (no peeking!):
 —
 How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
 
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+Flagstruct: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
 
 #guesstheflag #flagquiz #geography #shorts
 ```
@@ -136,7 +136,7 @@ Answers (no peeking!):
 —
 How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
 
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+Flagstruct: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
 
 #guesstheflag #flagquiz #geography #shorts
 ```
@@ -171,7 +171,7 @@ Answers (no peeking!):
 —
 How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
 
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+Flagstruct: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
 
 #guesstheflag #flagquiz #geography #shorts
 ```

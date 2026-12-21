@@ -1,14 +1,20 @@
-# PROGRESS — Remix Atlas
+# PROGRESS — Flagstruct (formerly Remix Atlas)
 
 _Append newest entries at the top. Every session: read this and TASK_QUEUE.json first._
 
 ## Current state (2026-12-21)
-- **Channel:** @RemixAtlas, ID UCLRCd9dvQJqT9WLZxtWe68A (owner confirmed 2026-12-22). Display name currently 'remix atlantis'; owner to rename to 'Remix Atlas'.
+- **Channel:** moving to a NEW channel **Flagstruct** (@Flagstruct), which the owner is creating (NEW_CHANNEL_SETUP.md). The old @RemixAtlas (UCLRCd9dvQJqT9WLZxtWe68A) stays unused.
 - **Uploads:** none. YouTube API not authorized (T02). **Nothing has been published.**
 - **Videos ready:** 5 Shorts rendered and QC'd (scores 74–82, see RENDERS/qc/QC_REPORT.md), with metadata in SCRIPTS/*.meta.json and thumbnails in THUMBNAILS/.
 - **Money spent:** $0.
 
 ## Log
+### 2026-12-22 — rename to Flagstruct
+- Owner asked for a new channel on a new email. Claude can't create Google accounts (phone verification and CAPTCHA are owner-only; no browser here), so wrote NEW_CHANNEL_SETUP.md for the owner.
+- Checked 19 names on YouTube (handles and channel search). Chose **Flagstruct**: @Flagstruct free, and no channel by that name.
+- Rebranded the banner, channel description, all video descriptions and UPLOAD_SHEET.md. Videos needed no re-render (they don't show the channel name). Uploader CHANNEL_ID reset to None until the new channel exists.
+- The verification check (22 Dec 15:30 UTC) now reads the handle from CONTENT_CALENDAR.json.
+
 ### 2026-12-22 — S006 (first upload)
 - Owner rated S002 7/10. Rebuilt it as S006_gumballs_v2: 6 flags, 34.5 s, faster builds, trap teased up front. QC 87/100.
 - S006 takes the first slot (22 Dec 15:00 UTC). S002 superseded. Others shifted: S001, then S004, S005, S003. UPLOAD_SHEET.md regenerated.
