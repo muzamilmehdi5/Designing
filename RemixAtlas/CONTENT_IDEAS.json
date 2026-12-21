@@ -1,0 +1,864 @@
+{
+ "weights": {
+  "hook": 0.2,
+  "viral": 0.18,
+  "appeal": 0.17,
+  "feasibility": 0.12,
+  "retention": 0.15,
+  "originality": 0.1,
+  "repeatability": 0.08
+ },
+ "scale": "each criterion 1-10; weighted_score_100 = weighted mean x 10",
+ "ideas": [
+  {
+   "rank": 1,
+   "id": "IDEA007",
+   "concept": "Spot the mistake: one flag was built wrong",
+   "format": "short",
+   "scores": {
+    "hook": 10,
+    "viral": 9,
+    "appeal": 9,
+    "feasibility": 8,
+    "retention": 9,
+    "originality": 9,
+    "repeatability": 9
+   },
+   "weighted_score_100": 90.8,
+   "status": "backlog:needs_error_injection"
+  },
+  {
+   "rank": 2,
+   "id": "IDEA006",
+   "concept": "Flags that look almost identical: Indonesia vs Monaco vs Poland in bricks",
+   "format": "short",
+   "scores": {
+    "hook": 10,
+    "viral": 9,
+    "appeal": 9,
+    "feasibility": 9,
+    "retention": 9,
+    "originality": 8,
+    "repeatability": 8
+   },
+   "weighted_score_100": 90.2,
+   "status": "backlog"
+  },
+  {
+   "rank": 3,
+   "id": "IDEA002",
+   "concept": "Guess the flag made of gumballs (bottom-up fill)",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 10
+   },
+   "weighted_score_100": 87.7,
+   "status": "produced:S002_gumballs"
+  },
+  {
+   "rank": 4,
+   "id": "IDEA003",
+   "concept": "Guess the flag before I iron the fuse beads",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 9,
+    "originality": 8,
+    "repeatability": 10
+   },
+   "weighted_score_100": 87.5,
+   "status": "produced:S005_beads"
+  },
+  {
+   "rank": 5,
+   "id": "IDEA001",
+   "concept": "Guess the flag built from toy bricks",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 10
+   },
+   "weighted_score_100": 86.7,
+   "status": "produced:S001_bricks"
+  },
+  {
+   "rank": 6,
+   "id": "IDEA010",
+   "concept": "Guess the flag in sprinkles on a cookie",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 9,
+    "appeal": 9,
+    "feasibility": 7,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 9
+   },
+   "weighted_score_100": 86.1,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 7,
+   "id": "IDEA009",
+   "concept": "Guess the flag made of dominoes (they topple into place)",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 9,
+    "appeal": 8,
+    "feasibility": 7,
+    "retention": 9,
+    "originality": 9,
+    "repeatability": 9
+   },
+   "weighted_score_100": 85.9,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 8,
+   "id": "IDEA018",
+   "concept": "Guess the flag from a pixelated 8x5 version",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 6,
+    "repeatability": 10
+   },
+   "weighted_score_100": 85.7,
+   "status": "backlog"
+  },
+  {
+   "rank": 9,
+   "id": "IDEA021",
+   "concept": "Guess the flag: only 10% of bricks shown",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 9,
+    "originality": 7,
+    "repeatability": 9
+   },
+   "weighted_score_100": 85.7,
+   "status": "backlog"
+  },
+  {
+   "rank": 10,
+   "id": "IDEA036",
+   "concept": "World Cup 2026 nations: guess the flag in bricks",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 9,
+    "appeal": 9,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 85.7,
+   "status": "backlog:topical_jun_2026"
+  },
+  {
+   "rank": 11,
+   "id": "IDEA044",
+   "concept": "Flags built at 3 resolutions: 5 bricks, 50, 500",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 9,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 8
+   },
+   "weighted_score_100": 84.8,
+   "status": "backlog"
+  },
+  {
+   "rank": 12,
+   "id": "IDEA042",
+   "concept": "Speed round: 15 flags in 30 seconds",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 9,
+    "originality": 6,
+    "repeatability": 9
+   },
+   "weighted_score_100": 84.7,
+   "status": "backlog"
+  },
+  {
+   "rank": 13,
+   "id": "IDEA045",
+   "concept": "The flag is being built wrong \u2014 stop me when you see it",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 9,
+    "originality": 9,
+    "repeatability": 8
+   },
+   "weighted_score_100": 84.5,
+   "status": "backlog"
+  },
+  {
+   "rank": 14,
+   "id": "IDEA022",
+   "concept": "Guess the flag: colors only, shapes hidden (sorted bricks)",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 8
+   },
+   "weighted_score_100": 84.2,
+   "status": "backlog"
+  },
+  {
+   "rank": 15,
+   "id": "IDEA004",
+   "concept": "Guess the flag made of sticky notes",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 10
+   },
+   "weighted_score_100": 84.0,
+   "status": "produced:S004_notes"
+  },
+  {
+   "rank": 16,
+   "id": "IDEA019",
+   "concept": "Upside-down flags: which country is it?",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 7
+   },
+   "weighted_score_100": 83.6,
+   "status": "backlog"
+  },
+  {
+   "rank": 17,
+   "id": "IDEA037",
+   "concept": "New Year countdown: guess the flag as each country hits midnight",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 9,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 6
+   },
+   "weighted_score_100": 83.2,
+   "status": "backlog:topical_dec31"
+  },
+  {
+   "rank": 18,
+   "id": "IDEA032",
+   "concept": "UK + Ireland flags (England, Scotland, Wales, NI) in cross-stitch",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 7
+   },
+   "weighted_score_100": 82.9,
+   "status": "backlog"
+  },
+  {
+   "rank": 19,
+   "id": "IDEA029",
+   "concept": "Guess 50 flags in 10 minutes (mixed materials)",
+   "format": "long",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 9
+   },
+   "weighted_score_100": 82.7,
+   "status": "backlog:long_form"
+  },
+  {
+   "rank": 20,
+   "id": "IDEA012",
+   "concept": "Guess the flag in stained glass (light turns on)",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 7,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 9
+   },
+   "weighted_score_100": 82.6,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 21,
+   "id": "IDEA020",
+   "concept": "Mirror flags: which one is flipped?",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 7
+   },
+   "weighted_score_100": 82.4,
+   "status": "backlog"
+  },
+  {
+   "rank": 22,
+   "id": "IDEA030",
+   "concept": "Remix Atlas vs commenters: your requested flags",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 10
+   },
+   "weighted_score_100": 82.2,
+   "status": "backlog:needs_comments"
+  },
+  {
+   "rank": 23,
+   "id": "IDEA008",
+   "concept": "Chad vs Romania: can you tell them apart?",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 6
+   },
+   "weighted_score_100": 81.8,
+   "status": "backlog"
+  },
+  {
+   "rank": 24,
+   "id": "IDEA031",
+   "concept": "US state flags in toy bricks",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 9,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 9
+   },
+   "weighted_score_100": 81.5,
+   "status": "backlog"
+  },
+  {
+   "rank": 25,
+   "id": "IDEA005",
+   "concept": "Guess the cross-stitch flag",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 7,
+    "originality": 8,
+    "repeatability": 10
+   },
+   "weighted_score_100": 80.7,
+   "status": "produced:S003_stitch"
+  },
+  {
+   "rank": 26,
+   "id": "IDEA013",
+   "concept": "Guess the flag in neon tubes",
+   "format": "short",
+   "scores": {
+    "hook": 9,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 6,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 9
+   },
+   "weighted_score_100": 80.4,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 27,
+   "id": "IDEA050",
+   "concept": "Ask the audience: material vote winner build",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 9
+   },
+   "weighted_score_100": 80.2,
+   "status": "backlog:needs_community_post"
+  },
+  {
+   "rank": 28,
+   "id": "IDEA026",
+   "concept": "Every flag in Europe in toy bricks (compilation)",
+   "format": "long",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 9,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 80.1,
+   "status": "backlog:long_form"
+  },
+  {
+   "rank": 29,
+   "id": "IDEA017",
+   "concept": "Guess the flag made of marbles rolling into a tray",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 9
+   },
+   "weighted_score_100": 79.8,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 30,
+   "id": "IDEA041",
+   "concept": "Which flag has the most bricks? (counter)",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 6
+   },
+   "weighted_score_100": 79.6,
+   "status": "backlog"
+  },
+  {
+   "rank": 31,
+   "id": "IDEA011",
+   "concept": "Guess the flag made of mosaic tiles",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 9
+   },
+   "weighted_score_100": 79.2,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 32,
+   "id": "IDEA023",
+   "concept": "Hardest flags in the world, in toy bricks",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 6,
+    "repeatability": 8
+   },
+   "weighted_score_100": 79.2,
+   "status": "backlog"
+  },
+  {
+   "rank": 33,
+   "id": "IDEA014",
+   "concept": "Guess the flag made of buttons",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 9
+   },
+   "weighted_score_100": 79.0,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 34,
+   "id": "IDEA043",
+   "concept": "Guess the flag from its gumball color count",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 8
+   },
+   "weighted_score_100": 78.7,
+   "status": "backlog"
+  },
+  {
+   "rank": 35,
+   "id": "IDEA016",
+   "concept": "Guess the flag in sand art (poured layers)",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 6,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 8
+   },
+   "weighted_score_100": 78.6,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 36,
+   "id": "IDEA024",
+   "concept": "Flags with animals: guess the flag (gumballs)",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 78.4,
+   "status": "backlog"
+  },
+  {
+   "rank": 37,
+   "id": "IDEA015",
+   "concept": "Guess the flag in knitting (row by row)",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 7,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 9
+   },
+   "weighted_score_100": 77.8,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 38,
+   "id": "IDEA033",
+   "concept": "Canadian province flags as gumballs",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 77.2,
+   "status": "backlog"
+  },
+  {
+   "rank": 39,
+   "id": "IDEA027",
+   "concept": "All 54 African flags built from beads",
+   "format": "long",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 7,
+    "originality": 8,
+    "repeatability": 8
+   },
+   "weighted_score_100": 76.7,
+   "status": "backlog:long_form"
+  },
+  {
+   "rank": 40,
+   "id": "IDEA038",
+   "concept": "Christmas special: flags made of ornaments",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 7,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 5
+   },
+   "weighted_score_100": 76.4,
+   "status": "backlog:topical_dec"
+  },
+  {
+   "rank": 41,
+   "id": "IDEA039",
+   "concept": "Valentine's: flags made of candy hearts",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 8,
+    "feasibility": 7,
+    "retention": 8,
+    "originality": 8,
+    "repeatability": 5
+   },
+   "weighted_score_100": 76.4,
+   "status": "backlog:topical_feb"
+  },
+  {
+   "rank": 42,
+   "id": "IDEA025",
+   "concept": "Flags with stars only",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 10,
+    "retention": 8,
+    "originality": 6,
+    "repeatability": 8
+   },
+   "weighted_score_100": 74.9,
+   "status": "backlog"
+  },
+  {
+   "rank": 43,
+   "id": "IDEA028",
+   "concept": "Every flag in the Americas as sticky notes",
+   "format": "long",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 9,
+    "retention": 7,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 74.9,
+   "status": "backlog:long_form"
+  },
+  {
+   "rank": 44,
+   "id": "IDEA049",
+   "concept": "Guess the flag: built by a robot arm (stylized)",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 8,
+    "appeal": 7,
+    "feasibility": 5,
+    "retention": 8,
+    "originality": 9,
+    "repeatability": 7
+   },
+   "weighted_score_100": 74.9,
+   "status": "backlog:new_style"
+  },
+  {
+   "rank": 45,
+   "id": "IDEA040",
+   "concept": "Flags that changed: old vs new design",
+   "format": "short",
+   "scores": {
+    "hook": 8,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 8,
+    "retention": 8,
+    "originality": 7,
+    "repeatability": 7
+   },
+   "weighted_score_100": 74.7,
+   "status": "backlog:research_needed"
+  },
+  {
+   "rank": 46,
+   "id": "IDEA047",
+   "concept": "Flags with the same three colors",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 10,
+    "retention": 7,
+    "originality": 6,
+    "repeatability": 7
+   },
+   "weighted_score_100": 74.3,
+   "status": "backlog"
+  },
+  {
+   "rank": 47,
+   "id": "IDEA034",
+   "concept": "Australian state flags in beads",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 8,
+    "feasibility": 8,
+    "retention": 7,
+    "originality": 7,
+    "repeatability": 8
+   },
+   "weighted_score_100": 73.7,
+   "status": "backlog"
+  },
+  {
+   "rank": 48,
+   "id": "IDEA048",
+   "concept": "Island nations flags in sticky notes",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 10,
+    "retention": 7,
+    "originality": 6,
+    "repeatability": 7
+   },
+   "weighted_score_100": 72.6,
+   "status": "backlog"
+  },
+  {
+   "rank": 49,
+   "id": "IDEA046",
+   "concept": "Microstates flags (Vatican, Monaco, San Marino)",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 9,
+    "retention": 7,
+    "originality": 7,
+    "repeatability": 6
+   },
+   "weighted_score_100": 71.6,
+   "status": "backlog"
+  },
+  {
+   "rank": 50,
+   "id": "IDEA035",
+   "concept": "Flags of the Olympics host countries",
+   "format": "short",
+   "scores": {
+    "hook": 7,
+    "viral": 7,
+    "appeal": 7,
+    "feasibility": 9,
+    "retention": 7,
+    "originality": 6,
+    "repeatability": 7
+   },
+   "weighted_score_100": 71.4,
+   "status": "backlog:topical"
+  }
+ ]
+}

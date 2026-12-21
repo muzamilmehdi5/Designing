@@ -1,0 +1,53 @@
+{
+ "id": "S004_notes",
+ "style": "notes",
+ "seed": 44,
+ "bpm": 116,
+ "music_key": 64,
+ "cols": 22,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "made of sticky notes",
+ "intro": "I'm building flags out of sticky notes. Guess them before I finish!",
+ "flags": [
+  {
+   "key": "Ireland",
+   "say": "Ireland. Green, white, and orange."
+  },
+  {
+   "key": "Mexico",
+   "say": "Mexico. An eagle on a cactus in the middle.",
+   "cols": 26
+  },
+  {
+   "key": "Nigeria",
+   "say": "Nigeria. Green, white, green."
+  },
+  {
+   "key": "Netherlands",
+   "say": "The Netherlands. Red, white, and blue."
+  },
+  {
+   "key": "Chile",
+   "say": "Chile. Not Texas! The star sits in a blue square."
+  },
+  {
+   "key": "Philippines",
+   "say": "The Philippines. In wartime, it flies red side up.",
+   "cols": 26
+  },
+  {
+   "key": "Vietnam",
+   "say": "Vietnam. A golden star on red."
+  },
+  {
+   "key": "Nepal",
+   "say": "Nepal! The only national flag that isn't a rectangle.",
+   "cols": 20,
+   "cue": "Last one. It's a weird shape."
+  }
+ ],
+ "outro": "How many did you get right? Comment your score!",
+ "next_tease": "NEXT: FUSE BEAD FLAGS",
+ "thumb_flag": "Philippines",
+ "thumb_text": "STICKY NOTE FLAGS"
+}

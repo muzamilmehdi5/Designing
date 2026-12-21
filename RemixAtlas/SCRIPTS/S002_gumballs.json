@@ -1,0 +1,53 @@
+{
+ "id": "S002_gumballs",
+ "style": "gumballs",
+ "seed": 22,
+ "bpm": 118,
+ "music_key": 62,
+ "cols": 26,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "made of gumballs",
+ "intro": "These flags are filling up with gumballs. Guess them first!",
+ "flags": [
+  {
+   "key": "France",
+   "say": "France. The classic tricolour."
+  },
+  {
+   "key": "Germany",
+   "say": "Germany. Black, red, and gold."
+  },
+  {
+   "key": "Ukraine",
+   "say": "Ukraine. Blue sky over golden wheat."
+  },
+  {
+   "key": "India",
+   "say": "India. The wheel has twenty four spokes.",
+   "cols": 30
+  },
+  {
+   "key": "Turkey",
+   "say": "Turkey. A white crescent and star.",
+   "cols": 30
+  },
+  {
+   "key": "Argentina",
+   "say": "Argentina. Spot the Sun of May in the middle.",
+   "cols": 30
+  },
+  {
+   "key": "South_Africa",
+   "say": "South Africa. Six colours in one flag."
+  },
+  {
+   "key": "Bangladesh",
+   "say": "Bangladesh! Not Japan. The red disc sits a little off centre.",
+   "cue": "Last one. Don't say Japan."
+  }
+ ],
+ "outro": "Score yourself out of eight, and tell me in the comments.",
+ "next_tease": "NEXT: CROSS-STITCH FLAGS",
+ "thumb_flag": "Brazil",
+ "thumb_text": "GUMBALL FLAGS"
+}

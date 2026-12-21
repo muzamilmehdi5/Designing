@@ -1,0 +1,71 @@
+{
+ "id": "S004_notes",
+ "total": 49.81,
+ "outro_start": 46.63,
+ "segments": [
+  {
+   "key": "Ireland",
+   "name": "Ireland",
+   "start": 0.0,
+   "reveal": 3.74,
+   "end": 6.26,
+   "line": "Ireland. Green, white, and orange."
+  },
+  {
+   "key": "Mexico",
+   "name": "Mexico",
+   "start": 6.26,
+   "reveal": 9.06,
+   "end": 11.94,
+   "line": "Mexico. An eagle on a cactus in the middle."
+  },
+  {
+   "key": "Nigeria",
+   "name": "Nigeria",
+   "start": 11.94,
+   "reveal": 14.74,
+   "end": 17.15,
+   "line": "Nigeria. Green, white, green."
+  },
+  {
+   "key": "Netherlands",
+   "name": "Netherlands",
+   "start": 17.15,
+   "reveal": 19.95,
+   "end": 22.49,
+   "line": "The Netherlands. Red, white, and blue."
+  },
+  {
+   "key": "Chile",
+   "name": "Chile",
+   "start": 22.49,
+   "reveal": 25.29,
+   "end": 28.67,
+   "line": "Chile. Not Texas! The star sits in a blue square."
+  },
+  {
+   "key": "Philippines",
+   "name": "Philippines",
+   "start": 28.67,
+   "reveal": 31.47,
+   "end": 35.05,
+   "line": "The Philippines. In wartime, it flies red side up."
+  },
+  {
+   "key": "Vietnam",
+   "name": "Vietnam",
+   "start": 35.05,
+   "reveal": 37.85,
+   "end": 40.35,
+   "line": "Vietnam. A golden star on red."
+  },
+  {
+   "key": "Nepal",
+   "name": "Nepal",
+   "start": 40.35,
+   "reveal": 43.15,
+   "end": 46.63,
+   "line": "Nepal! The only national flag that isn't a rectangle."
+  }
+ ]
+}

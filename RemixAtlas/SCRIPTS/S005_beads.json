@@ -1,0 +1,53 @@
+{
+ "id": "S005_beads",
+ "style": "beads",
+ "seed": 55,
+ "bpm": 110,
+ "music_key": 59,
+ "cols": 26,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "made of fuse beads",
+ "intro": "Fuse bead flags. Guess each one before I iron it!",
+ "flags": [
+  {
+   "key": "Italy",
+   "say": "Italy. Green, white, and red."
+  },
+  {
+   "key": "Belgium",
+   "say": "Belgium. Black, yellow, red, standing tall."
+  },
+  {
+   "key": "Peru",
+   "say": "Peru. Red, white, red."
+  },
+  {
+   "key": "Spain",
+   "say": "Spain. Red and gold, with the coat of arms.",
+   "cols": 30
+  },
+  {
+   "key": "Thailand",
+   "say": "Thailand. Five stripes and a wide blue band."
+  },
+  {
+   "key": "Norway",
+   "say": "Norway. A blue cross inside a white one."
+  },
+  {
+   "key": "Kenya",
+   "say": "Kenya. A Maasai shield and two spears.",
+   "cols": 30
+  },
+  {
+   "key": "the_United_States",
+   "say": "The United States! Fifty stars, thirteen stripes.",
+   "cols": 38,
+   "cue": "Final flag. Lots of stripes."
+  }
+ ],
+ "outro": "How many did you get? Tell me your score in the comments.",
+ "next_tease": "NEW FLAGS EVERY DAY",
+ "thumb_flag": "the_United_States",
+ "thumb_text": "FUSE BEAD FLAGS"
+}

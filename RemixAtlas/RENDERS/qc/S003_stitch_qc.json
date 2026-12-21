@@ -1,0 +1,12 @@
+{
+ "id": "S003_stitch",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "video_s": 50.9,
+ "audio_s": 50.888,
+ "av_drift_s": 0.012,
+ "integrated_lufs": -14.2,
+ "true_peak_dbfs": -1.7,
+ "sheet": "../RENDERS/qc/S003_stitch_sheet.jpg"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "S005_beads",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "video_s": 53.166667,
+ "audio_s": 53.16,
+ "av_drift_s": 0.007,
+ "integrated_lufs": -14.1,
+ "true_peak_dbfs": -1.5,
+ "sheet": "../RENDERS/qc/S005_beads_sheet.jpg"
+}

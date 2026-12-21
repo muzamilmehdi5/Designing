@@ -1,0 +1,12 @@
+{
+ "id": "S004_notes",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "video_s": 49.8,
+ "audio_s": 49.793,
+ "av_drift_s": 0.007,
+ "integrated_lufs": -14.1,
+ "true_peak_dbfs": -1.6,
+ "sheet": "../RENDERS/qc/S004_notes_sheet.jpg"
+}

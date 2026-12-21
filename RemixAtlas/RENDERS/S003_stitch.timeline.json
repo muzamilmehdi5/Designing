@@ -1,0 +1,71 @@
+{
+ "id": "S003_stitch",
+ "total": 50.91,
+ "outro_start": 47.44,
+ "segments": [
+  {
+   "key": "Switzerland",
+   "name": "Switzerland",
+   "start": 0.0,
+   "reveal": 3.15,
+   "end": 6.47,
+   "line": "Switzerland. One of only two square national flags."
+  },
+  {
+   "key": "Denmark",
+   "name": "Denmark",
+   "start": 6.47,
+   "reveal": 9.27,
+   "end": 12.91,
+   "line": "Denmark. Said to be the oldest national flag still in use."
+  },
+  {
+   "key": "Austria",
+   "name": "Austria",
+   "start": 12.91,
+   "reveal": 15.71,
+   "end": 17.7,
+   "line": "Austria. Red, white, red."
+  },
+  {
+   "key": "Finland",
+   "name": "Finland",
+   "start": 17.7,
+   "reveal": 20.5,
+   "end": 23.18,
+   "line": "Finland. A blue cross on snowy white."
+  },
+  {
+   "key": "Israel",
+   "name": "Israel",
+   "start": 23.18,
+   "reveal": 25.98,
+   "end": 29.31,
+   "line": "Israel. The Star of David between two blue stripes."
+  },
+  {
+   "key": "Pakistan",
+   "name": "Pakistan",
+   "start": 29.31,
+   "reveal": 32.11,
+   "end": 35.28,
+   "line": "Pakistan. A crescent and star on deep green."
+  },
+  {
+   "key": "Poland",
+   "name": "Poland",
+   "start": 35.28,
+   "reveal": 38.08,
+   "end": 41.43,
+   "line": "Poland. White over red. Simple, but did you get it?"
+  },
+  {
+   "key": "the_United_Kingdom",
+   "name": "United Kingdom",
+   "start": 41.43,
+   "reveal": 44.23,
+   "end": 47.44,
+   "line": "The United Kingdom! Three crosses stitched into one."
+  }
+ ]
+}

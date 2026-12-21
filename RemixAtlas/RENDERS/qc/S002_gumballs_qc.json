@@ -1,0 +1,12 @@
+{
+ "id": "S002_gumballs",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "video_s": 48.233333,
+ "audio_s": 48.226,
+ "av_drift_s": 0.007,
+ "integrated_lufs": -14.1,
+ "true_peak_dbfs": -1.9,
+ "sheet": "../RENDERS/qc/S002_gumballs_sheet.jpg"
+}

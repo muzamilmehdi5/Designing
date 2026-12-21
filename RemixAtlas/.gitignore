@@ -1,0 +1,10 @@
+ASSETS/models/
+ASSETS/tts_cache/
+ASSETS/flags_png/
+__pycache__/
+*.pyc
+RENDERS/*.wav
+RENDERS/*.video.mp4
+client_secret*.json
+token*.json
+.env

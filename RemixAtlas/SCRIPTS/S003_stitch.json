@@ -1,0 +1,54 @@
+{
+ "id": "S003_stitch",
+ "style": "stitch",
+ "seed": 33,
+ "bpm": 104,
+ "music_key": 57,
+ "cols": 26,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "in cross-stitch",
+ "intro": "Every stitch reveals a little more. Can you guess the flag?",
+ "flags": [
+  {
+   "key": "Switzerland",
+   "say": "Switzerland. One of only two square national flags.",
+   "cols": 20
+  },
+  {
+   "key": "Denmark",
+   "say": "Denmark. Said to be the oldest national flag still in use."
+  },
+  {
+   "key": "Austria",
+   "say": "Austria. Red, white, red."
+  },
+  {
+   "key": "Finland",
+   "say": "Finland. A blue cross on snowy white."
+  },
+  {
+   "key": "Israel",
+   "say": "Israel. The Star of David between two blue stripes.",
+   "cols": 30
+  },
+  {
+   "key": "Pakistan",
+   "say": "Pakistan. A crescent and star on deep green.",
+   "cols": 30
+  },
+  {
+   "key": "Poland",
+   "say": "Poland. White over red. Simple, but did you get it?"
+  },
+  {
+   "key": "the_United_Kingdom",
+   "say": "The United Kingdom! Three crosses stitched into one.",
+   "cols": 34,
+   "cue": "Final flag. Watch the crosses."
+  }
+ ],
+ "outro": "How many did you guess? Comment your score out of eight.",
+ "next_tease": "NEXT: STICKY NOTE FLAGS",
+ "thumb_flag": "the_United_Kingdom",
+ "thumb_text": "CROSS-STITCH FLAGS"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "S001_bricks",
+ "style": "bricks",
+ "seed": 11,
+ "bpm": 112,
+ "music_key": 60,
+ "cols": 26,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "built from toy bricks",
+ "intro": "Guess the flag before the bricks finish!",
+ "flags": [
+  {
+   "key": "Japan",
+   "say": "Japan. Easy warm-up."
+  },
+  {
+   "key": "Canada",
+   "say": "Canada! The maple leaf gives it away."
+  },
+  {
+   "key": "Brazil",
+   "say": "Brazil. That globe shows the night sky over Rio.",
+   "cols": 30
+  },
+  {
+   "key": "Sweden",
+   "say": "Sweden. Blue and yellow, with a Nordic cross."
+  },
+  {
+   "key": "South_Korea",
+   "say": "South Korea. The black bars come from the I Ching.",
+   "cols": 30
+  },
+  {
+   "key": "Jamaica",
+   "say": "Jamaica. No red, white, or blue. That's rare."
+  },
+  {
+   "key": "Greece",
+   "say": "Greece. Nine blue and white stripes.",
+   "cols": 27
+  },
+  {
+   "key": "Seychelles",
+   "say": "Seychelles! Five rays fanning out. Did you get it?",
+   "cue": "Final one. This is tricky."
+  }
+ ],
+ "outro": "How many did you get? Drop your score in the comments.",
+ "next_tease": "NEXT: FLAGS MADE OF GUMBALLS",
+ "thumb_flag": "Japan",
+ "thumb_text": "TOY BRICK FLAGS"
+}

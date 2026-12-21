@@ -1,0 +1,71 @@
+{
+ "id": "S001_bricks",
+ "total": 48.49,
+ "outro_start": 44.97,
+ "segments": [
+  {
+   "key": "Japan",
+   "name": "Japan",
+   "start": 0.0,
+   "reveal": 2.8,
+   "end": 4.7,
+   "line": "Japan. Easy warm-up."
+  },
+  {
+   "key": "Canada",
+   "name": "Canada",
+   "start": 4.7,
+   "reveal": 7.5,
+   "end": 9.99,
+   "line": "Canada! The maple leaf gives it away."
+  },
+  {
+   "key": "Brazil",
+   "name": "Brazil",
+   "start": 9.99,
+   "reveal": 12.79,
+   "end": 16.08,
+   "line": "Brazil. That globe shows the night sky over Rio."
+  },
+  {
+   "key": "Sweden",
+   "name": "Sweden",
+   "start": 16.08,
+   "reveal": 18.88,
+   "end": 21.85,
+   "line": "Sweden. Blue and yellow, with a Nordic cross."
+  },
+  {
+   "key": "South_Korea",
+   "name": "South Korea",
+   "start": 21.85,
+   "reveal": 24.65,
+   "end": 27.98,
+   "line": "South Korea. The black bars come from the I Ching."
+  },
+  {
+   "key": "Jamaica",
+   "name": "Jamaica",
+   "start": 27.98,
+   "reveal": 30.78,
+   "end": 33.88,
+   "line": "Jamaica. No red, white, or blue. That's rare."
+  },
+  {
+   "key": "Greece",
+   "name": "Greece",
+   "start": 33.88,
+   "reveal": 36.68,
+   "end": 39.01,
+   "line": "Greece. Nine blue and white stripes."
+  },
+  {
+   "key": "Seychelles",
+   "name": "Seychelles",
+   "start": 39.01,
+   "reveal": 41.81,
+   "end": 44.97,
+   "line": "Seychelles! Five rays fanning out. Did you get it?"
+  }
+ ]
+}

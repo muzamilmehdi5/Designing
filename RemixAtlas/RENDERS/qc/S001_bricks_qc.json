@@ -1,0 +1,12 @@
+{
+ "id": "S001_bricks",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "video_s": 48.466667,
+ "audio_s": 48.457,
+ "av_drift_s": 0.01,
+ "integrated_lufs": -14.2,
+ "true_peak_dbfs": -0.8,
+ "sheet": "../RENDERS/qc/S001_bricks_sheet.jpg"
+}

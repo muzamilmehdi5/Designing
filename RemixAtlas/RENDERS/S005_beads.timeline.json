@@ -1,0 +1,71 @@
+{
+ "id": "S005_beads",
+ "total": 53.18,
+ "outro_start": 49.61,
+ "segments": [
+  {
+   "key": "Italy",
+   "name": "Italy",
+   "start": 0.0,
+   "reveal": 3.84,
+   "end": 5.88,
+   "line": "Italy. Green, white, and red."
+  },
+  {
+   "key": "Belgium",
+   "name": "Belgium",
+   "start": 5.88,
+   "reveal": 9.43,
+   "end": 12.21,
+   "line": "Belgium. Black, yellow, red, standing tall."
+  },
+  {
+   "key": "Peru",
+   "name": "Peru",
+   "start": 12.21,
+   "reveal": 15.76,
+   "end": 17.54,
+   "line": "Peru. Red, white, red."
+  },
+  {
+   "key": "Spain",
+   "name": "Spain",
+   "start": 17.54,
+   "reveal": 21.09,
+   "end": 24.08,
+   "line": "Spain. Red and gold, with the coat of arms."
+  },
+  {
+   "key": "Thailand",
+   "name": "Thailand",
+   "start": 24.08,
+   "reveal": 27.63,
+   "end": 30.59,
+   "line": "Thailand. Five stripes and a wide blue band."
+  },
+  {
+   "key": "Norway",
+   "name": "Norway",
+   "start": 30.59,
+   "reveal": 34.14,
+   "end": 36.64,
+   "line": "Norway. A blue cross inside a white one."
+  },
+  {
+   "key": "Kenya",
+   "name": "Kenya",
+   "start": 36.64,
+   "reveal": 40.19,
+   "end": 42.79,
+   "line": "Kenya. A Maasai shield and two spears."
+  },
+  {
+   "key": "the_United_States",
+   "name": "United States",
+   "start": 42.79,
+   "reveal": 46.34,
+   "end": 49.61,
+   "line": "The United States! Fifty stars, thirteen stripes."
+  }
+ ]
+}
