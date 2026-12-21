@@ -9,6 +9,12 @@ _Append newest entries at the top. Every session: read this and TASK_QUEUE.json 
 - **Money spent:** $0.
 
 ## Log
+### 2026-12-21 — Flagstruct channel creation (attempt from cloud session)
+- Owner asked Claude to create the channel with a browser. This cloud session has no browser tool (no built-in browser, no Claude in Chrome) and no owner computer attached, so the channel was **not** created and nothing was uploaded.
+- Re-checked handles on youtube.com (HTTP 404 = no channel): @Flagstruct, @FlagstructShorts, @Flagstruct.TV all still free.
+- Queued a local-session card ("Create Flagstruct YouTube channel") with the full task, for the owner to start on their own computer.
+- CONTENT_CALENDAR.json and youtube.py CHANNEL_ID unchanged: no handle, channel ID or video ID exists yet to record.
+
 ### 2026-12-22 — rename to Flagstruct
 - Owner asked for a new channel on a new email. Claude can't create Google accounts (phone verification and CAPTCHA are owner-only; no browser here), so wrote NEW_CHANNEL_SETUP.md for the owner.
 - Checked 19 names on YouTube (handles and channel search). Chose **Flagstruct**: @Flagstruct free, and no channel by that name.
