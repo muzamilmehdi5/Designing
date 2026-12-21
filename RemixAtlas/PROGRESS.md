@@ -13,6 +13,7 @@ _Append newest entries at the top. Every session: read this and TASK_QUEUE.json 
 - Owner reports the channel is created. Lookup: @RemixAtlas is a channel titled "remix atlantis" (UCLRCd9dvQJqT9WLZxtWe68A), 0 videos. **Unconfirmed that it is ours.**
 - Still no API token in the container, and no owner computer attached, so uploads can't be automated yet.
 - Owner confirmed @RemixAtlas / UCLRCd9dvQJqT9WLZxtWe68A is ours.
+- Owner chose to upload manually via UPLOAD_SHEET.md. A check is scheduled for 2026-12-22 15:30 UTC to verify the first Short through the public listing.
 - Wrote UPLOAD_SHEET.md so the owner can upload and schedule all 5 manually in Studio now.
 
 ### 2026-12-21 — session 1

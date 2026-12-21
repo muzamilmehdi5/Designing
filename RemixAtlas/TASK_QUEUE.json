@@ -24,9 +24,9 @@
   {
    "id": "T04",
    "title": "Upload S001\u2013S005 with publishAt, verify, pin comments",
-   "owner": "claude",
-   "status": "blocked_by:T01,T02",
-   "detail": "If the dates in CONTENT_CALENDAR.json have passed, shift them forward first. | Manual path available now: UPLOAD_SHEET.md."
+   "owner": "human",
+   "status": "owner_uploading_manually",
+   "detail": "If the dates in CONTENT_CALENDAR.json have passed, shift them forward first. | Manual path available now: UPLOAD_SHEET.md. | 2026-12-22: owner chose manual upload via UPLOAD_SHEET.md. Claude verifies through the public channel listing (check scheduled 2026-12-22 15:30 UTC)."
   },
   {
    "id": "T05",
