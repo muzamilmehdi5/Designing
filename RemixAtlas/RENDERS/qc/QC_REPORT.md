@@ -33,3 +33,15 @@ Flags: public-domain designs via Wikimedia Commons. Font: Inter (SIL OFL). Voice
 **Why not 90:** (1) at 48–53 s with 8 similar beats, the middle can feel repetitive, so retention is likely to sag around flags 4–6; (2) procedural materials are clean but less "wow" than the photoreal food icons on the reference channel; (3) audio is capped at 7 because it has not been heard; (4) cross-stitch reveals its row-by-row order, so later flags are guessed early.
 
 **Planned fixes for the next batch** (in TASK_QUEUE.json): 6-flag ~38 s cut as an A/B arm; a mid-video pattern break (a "lookalike" pair or one deliberate mistake); random patch order for cross-stitch; one human listening pass before upload.
+
+---
+
+## S006_gumballs_v2 — first upload (2026-12-22)
+Rebuilt S002 after owner review (7/10). Changes: 6 flags instead of 8 (34.5 s, was 48.3 s); build 2.2 s per flag (was 2.8 s); a less obvious opener (Ireland, "Not Italy"); France, Germany, Ukraine and Turkey dropped; the trap is teased in the first line ("The last one's a trap!") and cued again before it; tempo 122 bpm.
+Technical: 1080×1920, 30 fps, −14.1 LUFS, true peak −1.7 dBFS, A/V drift 0.006 s. Frame sheet checked: hook frame, all 6 builds and reveals, end card ("out of 6").
+
+| Hook /20 | Visual /20 | Story & retention /20 | Edit & pace /15 | Audio /10 | Originality /15 | **Total** |
+|---|---|---|---|---|---|---|
+| 18 | 17 | 18 | 14 | 7 | 13 | **87** |
+
+Still below 90: audio not heard by ear (capped at 7), and visuals are less "wow" than photoreal. S002 (8-flag version) is superseded and won't be uploaded (too similar).

@@ -1,6 +1,6 @@
-# Upload sheet — first five Shorts
+# Upload sheet
 
-Manual upload in YouTube Studio (works now, no API needed). For each video: **Create → Upload videos → pick the file**, then copy the fields below.
+Manual upload in YouTube Studio. For each video: **Create → Upload videos → pick the file**, then copy the fields below. Upload in this order.
 
 Every video, same settings:
 - Audience: **No, it's not made for kids**
@@ -11,9 +11,44 @@ Every video, same settings:
 
 ---
 
-## S001_bricks  ·  file `RemixAtlas/RENDERS/S001_bricks.mp4`
+## S006_gumballs_v2  ·  file `RemixAtlas/RENDERS/S006_gumballs_v2.mp4`
 
 **Schedule:** Tue 22 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Wed 02:00 Sydney)
+
+**Title**
+```
+Guess the Flag Made of Gumballs (The Last One Is a Trap)
+```
+**Description**
+```
+6 flags filling up with gumballs. Can you name each one before the machine is full? Watch out for the last one.
+
+Comment your score out of 6 👇
+
+Answers (no peeking!):
+1. Ireland, 2. India, 3. Argentina, 4. Greece, 5. South Africa, 6. Bangladesh
+
+—
+How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
+
+Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+
+#guesstheflag #flagquiz #geography #shorts
+```
+**Tags** (Show more → Tags)
+```
+guess the flag, flag quiz, gumballs, candy, flags, geography quiz, world flags, shorts
+```
+**Pinned comment**
+```
+Be honest: did the last one get you? 🍬 Drop your score out of 6, and a flag you want to see in gumballs next.
+```
+
+---
+
+## S001_bricks  ·  file `RemixAtlas/RENDERS/S001_bricks.mp4`
+
+**Schedule:** Tue 22 Dec 2026 23:30 UTC  (= 18:30 New York · 23:30 London · Wed 10:30 Sydney)
 
 **Title**
 ```
@@ -46,79 +81,9 @@ What did you score out of 8? Be honest 😄 Which flag should I build next, and 
 
 ---
 
-## S002_gumballs  ·  file `RemixAtlas/RENDERS/S002_gumballs.mp4`
-
-**Schedule:** Tue 22 Dec 2026 23:30 UTC  (= 18:30 New York · 23:30 London · Wed 10:30 Sydney)
-
-**Title**
-```
-Guess the Flag Made of Gumballs (Don't Say Japan on #8)
-```
-**Description**
-```
-The gumballs fill the flag from the bottom up. Guess it before the machine is full!
-
-Comment your score out of 8 👇
-
-Answers (no peeking!):
-1. France, 2. Germany, 3. Ukraine, 4. India, 5. Turkey, 6. Argentina, 7. South Africa, 8. Bangladesh
-
-—
-How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
-
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
-
-#guesstheflag #flagquiz #geography #shorts
-```
-**Tags** (Show more → Tags)
-```
-guess the flag, flag quiz, gumballs, candy, flags, geography quiz, world flags, shorts
-```
-**Pinned comment**
-```
-Be honest: did #8 get you? 🍬 Drop your score and a flag you want to see in gumballs.
-```
-
----
-
-## S003_stitch  ·  file `RemixAtlas/RENDERS/S003_stitch.mp4`
-
-**Schedule:** Wed 23 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Thu 02:00 Sydney)
-
-**Title**
-```
-Can You Guess These Cross-Stitch Flags? 🧵
-```
-**Description**
-```
-Every stitch reveals a little more of the flag. How fast can you name it?
-
-Comment your score out of 8 👇
-
-Answers (no peeking!):
-1. Switzerland, 2. Denmark, 3. Austria, 4. Finland, 5. Israel, 6. Pakistan, 7. Poland, 8. United Kingdom
-
-—
-How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
-
-Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
-
-#guesstheflag #flagquiz #geography #shorts
-```
-**Tags** (Show more → Tags)
-```
-guess the flag, cross stitch, embroidery, flag quiz, flags, geography quiz, world flags, shorts
-```
-**Pinned comment**
-```
-Stitchers in the comments: which flag would be the hardest to actually cross-stitch? 🧵 And what was your score?
-```
-
----
-
 ## S004_notes  ·  file `RemixAtlas/RENDERS/S004_notes.mp4`
 
-**Schedule:** Wed 23 Dec 2026 23:30 UTC  (= 18:30 New York · 23:30 London · Thu 10:30 Sydney)
+**Schedule:** Wed 23 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Thu 02:00 Sydney)
 
 **Title**
 ```
@@ -153,7 +118,7 @@ Score out of 8? 📝 Tell me a flag you think would be impossible to make with s
 
 ## S005_beads  ·  file `RemixAtlas/RENDERS/S005_beads.mp4`
 
-**Schedule:** Thu 24 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Fri 02:00 Sydney)
+**Schedule:** Wed 23 Dec 2026 23:30 UTC  (= 18:30 New York · 23:30 London · Thu 10:30 Sydney)
 
 **Title**
 ```
@@ -182,4 +147,39 @@ guess the flag, fuse beads, perler beads, flag quiz, flags, geography quiz, worl
 **Pinned comment**
 ```
 How many did you get? 🔥 Name a flag with tiny details and I'll try it in beads next.
+```
+
+---
+
+## S003_stitch  ·  file `RemixAtlas/RENDERS/S003_stitch.mp4`
+
+**Schedule:** Thu 24 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Fri 02:00 Sydney)
+
+**Title**
+```
+Can You Guess These Cross-Stitch Flags? 🧵
+```
+**Description**
+```
+Every stitch reveals a little more of the flag. How fast can you name it?
+
+Comment your score out of 8 👇
+
+Answers (no peeking!):
+1. Switzerland, 2. Denmark, 3. Austria, 4. Finland, 5. Israel, 6. Pakistan, 7. Poland, 8. United Kingdom
+
+—
+How it's made: every flag is rebuilt cell by cell from a virtual material, then animated. Flag designs are public-domain national flags (via Wikimedia Commons). Narration uses an AI text-to-speech voice. Music and sound effects are original to this channel.
+
+Remix Atlas: every flag, rebuilt from something unexpected. New guess-the-flag Shorts every day.
+
+#guesstheflag #flagquiz #geography #shorts
+```
+**Tags** (Show more → Tags)
+```
+guess the flag, cross stitch, embroidery, flag quiz, flags, geography quiz, world flags, shorts
+```
+**Pinned comment**
+```
+Stitchers in the comments: which flag would be the hardest to actually cross-stitch? 🧵 And what was your score?
 ```
