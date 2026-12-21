@@ -9,6 +9,11 @@ _Append newest entries at the top. Every session: read this and TASK_QUEUE.json 
 - **Money spent:** $0.
 
 ## Log
+### 2026-12-21 — session 1 (continued)
+- Owner reports the channel is created. Lookup: @RemixAtlas is a channel titled "remix atlantis" (UCLRCd9dvQJqT9WLZxtWe68A), 0 videos. **Unconfirmed that it is ours.**
+- Still no API token in the container, and no owner computer attached, so uploads can't be automated yet.
+- Wrote UPLOAD_SHEET.md so the owner can upload and schedule all 5 manually in Studio now.
+
 ### 2026-12-21 — session 1
 - Checked the environment: cloud container, no browser login, no YouTube account access. ffmpeg, Python and Node available; no GPU.
 - Network: YouTube hosts were blocked; the owner approved adding www.youtube.com, youtube.com and i.ytimg.com. Video pages still hit YouTube's "confirm you're not a bot" wall from the cloud IP, so research used the channel listing, thumbnails and web search (REFERENCE_RESEARCH.md).

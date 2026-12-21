@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "tasks": [
   {
    "id": "T01",
    "title": "OWNER: create the Remix Atlas brand channel in YouTube (owner's Google account)",
    "owner": "human",
-   "status": "blocked_on_owner",
-   "detail": "youtube.com \u2192 profile \u2192 Settings \u2192 'Add or manage your channel(s)' \u2192 Create a channel. Name 'Remix Atlas', handle @RemixAtlas (fallbacks in BRAND_GUIDELINES.md). Upload ASSETS/brand/avatar.png and banner.jpg, paste ASSETS/brand/channel_description.txt, apply settings from CHANNEL_STRATEGY.md. Phone-verify the channel (needed for custom thumbnails)."
+   "status": "done_by_owner_unconfirmed",
+   "detail": "youtube.com \u2192 profile \u2192 Settings \u2192 'Add or manage your channel(s)' \u2192 Create a channel. Name 'Remix Atlas', handle @RemixAtlas (fallbacks in BRAND_GUIDELINES.md). Upload ASSETS/brand/avatar.png and banner.jpg, paste ASSETS/brand/channel_description.txt, apply settings from CHANNEL_STRATEGY.md. Phone-verify the channel (needed for custom thumbnails). | 2026-12-22: owner says channel is ready. @RemixAtlas resolves to a channel titled 'remix atlantis' (UCLRCd9dvQJqT9WLZxtWe68A, 0 videos): need the owner to confirm it is theirs."
   },
   {
    "id": "T02",
@@ -26,7 +26,7 @@
    "title": "Upload S001\u2013S005 with publishAt, verify, pin comments",
    "owner": "claude",
    "status": "blocked_by:T01,T02",
-   "detail": "If the dates in CONTENT_CALENDAR.json have passed, shift them forward first."
+   "detail": "If the dates in CONTENT_CALENDAR.json have passed, shift them forward first. | Manual path available now: UPLOAD_SHEET.md."
   },
   {
    "id": "T05",
