@@ -94,6 +94,11 @@ def sfx(name, rng, pitch=1.0):
         nn = _noise(n, rng)
         env = np.sin(np.pi * t / t[-1]) ** 2
         x = (nn - _lp(nn, 0.08 + 0.3 * 0)) * env * 0.18
+    elif name == "buzz":     # wrong-answer buzzer for the fake-out
+        n = int(SR * 0.35)
+        t = np.arange(n) / SR
+        x = np.sign(np.sin(2 * np.pi * 140 * t)) * 0.12 + np.sign(np.sin(2 * np.pi * 147 * t)) * 0.1
+        x = x * np.minimum(1, t / 0.005) * np.exp(-t / 0.25)
     elif name == "tick":
         x = np.sin(2 * np.pi * 1800 * t) * _env(n, 0.0003, 0.008) * 0.18
     elif name == "pop":

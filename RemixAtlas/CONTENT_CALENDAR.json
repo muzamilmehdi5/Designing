@@ -2,14 +2,15 @@
  "note": "publishAt times are UTC. 15:00Z = 10am New York / 3pm London; 23:30Z = 6:30pm New York / 10:30am Sydney. Dates must be moved forward if uploads are not authorized before them (YouTube rejects publishAt in the past).",
  "items": [
   {
-   "id": "S006_gumballs_v2",
+   "id": "S007_gumballs_v3",
    "title": "Guess the Flag Made of Gumballs (The Last One Is a Trap)",
-   "file": "RENDERS/S006_gumballs_v2.mp4",
-   "duration_s": 34.46,
+   "file": "RENDERS/S007_gumballs_v3.mp4",
+   "duration_s": 32.18,
    "planned_publish_utc": "2026-12-22T15:00:00Z",
    "status": "rendered_qc_passed_awaiting_upload",
    "youtube_id": null,
-   "url": null
+   "url": null,
+   "note": "Replaces S006_gumballs_v2 (same flags, plus retention features)."
   },
   {
    "id": "S001_bricks",

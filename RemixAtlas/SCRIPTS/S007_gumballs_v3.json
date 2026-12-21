@@ -1,0 +1,61 @@
+{
+ "id": "S007_gumballs_v3",
+ "style": "gumballs",
+ "seed": 66,
+ "bpm": 122,
+ "music_key": 62,
+ "cols": 26,
+ "build": 2.2,
+ "title_top": "GUESS THE FLAG",
+ "title_sub": "made of gumballs",
+ "intro": "Guess the flag before it fills up. The last one's a trap!",
+ "flags": [
+  {
+   "key": "Ireland",
+   "say": "Ireland! Not Italy. That's orange, not red.",
+   "badge": "EASY"
+  },
+  {
+   "key": "India",
+   "say": "India. The wheel has twenty four spokes.",
+   "cols": 30,
+   "badge": "MEDIUM"
+  },
+  {
+   "key": "Argentina",
+   "say": "Argentina. Spot the Sun of May.",
+   "cols": 30,
+   "badge": "MEDIUM"
+  },
+  {
+   "key": "Greece",
+   "say": "Greece. Nine blue and white stripes.",
+   "cols": 27,
+   "badge": "HARD"
+  },
+  {
+   "key": "South_Africa",
+   "say": "South Africa! Six colours, too fast?",
+   "badge": "SPEED ROUND",
+   "build": 1.5
+  },
+  {
+   "key": "Bangladesh",
+   "say": "Not Japan! It's Bangladesh. The red disc sits off centre.",
+   "cue": "Here's the trap.",
+   "badge": "TRAP",
+   "fake": "JAPAN?"
+  }
+ ],
+ "outro": "Comment your score!",
+ "outro_line2": "out of 6",
+ "next_tease": "NEXT: TOY BRICK FLAGS",
+ "thumb_flag": "Bangladesh",
+ "thumb_text": "GUMBALL FLAGS",
+ "progress_dots": true,
+ "countdown": true,
+ "confetti": true,
+ "hook_badge": "CAN YOU GET 6/6?",
+ "hook_badge_secs": 2.2,
+ "outro_tail": 0.6
+}

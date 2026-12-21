@@ -1,0 +1,55 @@
+{
+ "id": "S007_gumballs_v3",
+ "total": 32.18,
+ "outro_start": 30.68,
+ "segments": [
+  {
+   "key": "Ireland",
+   "name": "Ireland",
+   "start": 0.0,
+   "reveal": 3.22,
+   "end": 6.27,
+   "line": "Ireland! Not Italy. That's orange, not red."
+  },
+  {
+   "key": "India",
+   "name": "India",
+   "start": 6.27,
+   "reveal": 8.47,
+   "end": 11.09,
+   "line": "India. The wheel has twenty four spokes."
+  },
+  {
+   "key": "Argentina",
+   "name": "Argentina",
+   "start": 11.09,
+   "reveal": 13.29,
+   "end": 15.75,
+   "line": "Argentina. Spot the Sun of May."
+  },
+  {
+   "key": "Greece",
+   "name": "Greece",
+   "start": 15.75,
+   "reveal": 17.95,
+   "end": 20.28,
+   "line": "Greece. Nine blue and white stripes."
+  },
+  {
+   "key": "South_Africa",
+   "name": "South Africa",
+   "start": 20.28,
+   "reveal": 21.78,
+   "end": 24.54,
+   "line": "South Africa! Six colours, too fast?"
+  },
+  {
+   "key": "Bangladesh",
+   "name": "Bangladesh",
+   "start": 24.54,
+   "reveal": 26.74,
+   "end": 30.68,
+   "line": "Not Japan! It's Bangladesh. The red disc sits off centre."
+  }
+ ]
+}

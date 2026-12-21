@@ -9,6 +9,10 @@ _Append newest entries at the top. Every session: read this and TASK_QUEUE.json 
 - **Money spent:** $0.
 
 ## Log
+### 2026-12-22 — S007 retention pass (new first upload)
+- Owner asked for maximum engagement on video 1. Added engine features (spec flags): progress_dots, difficulty badges, hook_badge, countdown, speed-round build override, fake-out label ("fake"), confetti, outro_tail.
+- S007_gumballs_v3: 32.2 s, QC 91/100. Replaces S006 in the first slot (22 Dec 15:00 UTC). UPLOAD_SHEET.md and NEW_CHANNEL_SETUP.md updated.
+
 ### 2026-12-21 — Flagstruct channel creation (attempt from cloud session)
 - Owner asked Claude to create the channel with a browser. This cloud session has no browser tool (no built-in browser, no Claude in Chrome) and no owner computer attached, so the channel was **not** created and nothing was uploaded.
 - Re-checked handles on youtube.com (HTTP 404 = no channel): @Flagstruct, @FlagstructShorts, @Flagstruct.TV all still free.

@@ -45,3 +45,23 @@ Technical: 1080×1920, 30 fps, −14.1 LUFS, true peak −1.7 dBFS, A/V drift 0.
 | 18 | 17 | 18 | 14 | 7 | 13 | **87** |
 
 Still below 90: audio not heard by ear (capped at 7), and visuals are less "wow" than photoreal. S002 (8-flag version) is superseded and won't be uploaded (too similar).
+
+
+---
+
+## S007_gumballs_v3 — retention pass, now the first upload (2026-12-22)
+Owner asked to make the first Short as engaging as possible. Same 6 flags as S006, plus:
+- Hook badge "CAN YOU GET 6/6?" for the first 2.2 s (a clear goal from frame 0).
+- 6-dot progress tracker with the trap marked "!" (viewers can see how close the end is, and that the trap is coming).
+- Difficulty badges EASY → MEDIUM → HARD → SPEED ROUND → TRAP (rising stakes).
+- Countdown in the prompt ("GUESS! 3, 2, 1").
+- Flag 5 as a 1.5 s speed round (breaks the pattern before the finale).
+- Trap fake-out: "JAPAN?" appears, buzzer, struck through, then BANGLADESH with ding and confetti (payoff for the title promise).
+- Confetti and pop on every reveal (drawn behind the label); shorter end card ("Comment your score!", 0.6 s tail), which helps replays.
+Technical: 32.2 s, 1080×1920, 30 fps, −14.1 LUFS, true peak −2.0 dBFS, A/V drift 0.001 s. Hook frame, reveal, speed round, fake-out and end card checked at full resolution.
+
+| Hook /20 | Visual /20 | Story & retention /20 | Edit & pace /15 | Audio /10 | Originality /15 | **Total** |
+|---|---|---|---|---|---|---|
+| 19 | 18 | 19 | 14 | 7 | 14 | **91** |
+
+Caveat unchanged: audio not heard by a person yet (capped at 7). Retention claims are design intent; real proof comes from Studio's "viewed vs swiped away" and retention graph after publishing.

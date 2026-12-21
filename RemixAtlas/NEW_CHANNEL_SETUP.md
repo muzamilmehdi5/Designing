@@ -34,7 +34,7 @@ Yeh kaam aap ko khud karna hai. Google naye account par phone verification aur C
 youtube.com/verify — is se custom thumbnails aur 15 minute se lambi videos unlock hoti hain.
 
 ## Step 6 — Shorts upload
-`RemixAtlas/UPLOAD_SHEET.md` kholein. Wahan har video ka file, title, description, tags, schedule time aur pinned comment copy karne ke liye tayyar hai. Pehla video: `S006_gumballs_v2.mp4`.
+`RemixAtlas/UPLOAD_SHEET.md` kholein. Wahan har video ka file, title, description, tags, schedule time aur pinned comment copy karne ke liye tayyar hai. Pehla video: `S007_gumballs_v3.mp4`.
 
 ## Step 7 — Mujhe batayein
 Naya handle bata dein (jaise @Flagstruct). Main channel ID record kar lunga, aur check karunga ke videos live hain.

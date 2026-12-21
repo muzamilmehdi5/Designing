@@ -132,16 +132,20 @@ def build_timeline(spec, cache):
         if i == 0:
             build = max(build, len(vo["intro"]) / audio.SR + 0.35)
         finish = 0.75 if spec["style"] == "beads" else 0.0
+        fake_delay = 0.9 if fl.get("fake") else 0.0
         hold = max(1.15, len(say) / audio.SR + 0.45)
+        reveal = t + build + finish
         seg = dict(idx=i, key=fl["key"], name=fl.get("name") or flags.display_name(fl["key"]),
-                   start=t, build=build, finish=finish, reveal=t + build + finish, end=t + build + finish + hold,
-                   say=say, line=fl["say"], cue=fl.get("cue"), cols=fl.get("cols"))
+                   start=t, build=build, finish=finish, reveal=reveal, real_at=reveal + fake_delay,
+                   end=reveal + max(hold, fake_delay + 1.0),
+                   say=say, line=fl["say"], cue=fl.get("cue"), cols=fl.get("cols"),
+                   badge=fl.get("badge"), fake=fl.get("fake"))
         if fl.get("cue"):
             seg["cue_audio"] = audio.tts(fl["cue"], cache)
         segs.append(seg)
         t = seg["end"]
     outro_start = t
-    total = t + len(vo["outro"]) / audio.SR + 1.0
+    total = t + len(vo["outro"]) / audio.SR + spec.get("outro_tail", 1.0)
     return vo, segs, outro_start, total
 
 
@@ -202,7 +206,8 @@ def render(spec_path, preview=False):
             starts[p] = start_f - pre + int(i * (span + pre) / len(order))
         boards.append(dict(seg=seg, cols=cols, rows=rows, cell=cell, bw=bw, bh=bh, x0=x0, y0=y0, backing=backing,
                            sprites=sprites, melted=melted, order=order, starts=starts, frame=frame,
-                           label=name_label(seg["key"], seg["name"])))
+                           label=name_label(seg["key"], seg["name"]),
+                           fake_label=fake_label(seg["fake"]) if seg.get("fake") else None))
 
     # ---------------- audio
     mix = audio.Mixer(total)
@@ -223,7 +228,11 @@ def render(spec_path, preview=False):
             mix.add_fx(audio.sfx("tick", nprng), seg["start"] + k, 1.0)
         if seg["finish"]:
             mix.add_fx(audio.sfx("sizzle", nprng), seg["start"] + seg["build"], 0.9)
-        mix.add_fx(audio.sfx("ding", nprng, pitch=1.0 + 0.03 * seg["idx"]), seg["reveal"], 0.7)
+        if seg.get("fake"):
+            mix.add_fx(audio.sfx("buzz", nprng), seg["reveal"] + 0.45, 0.8)
+        mix.add_fx(audio.sfx("ding", nprng, pitch=1.0 + 0.03 * seg["idx"]), seg["real_at"], 0.7)
+        if spec.get("confetti"):
+            mix.add_fx(audio.sfx("pop", nprng), seg["real_at"] + 0.02, 0.5)
         mix.add_voice(seg["say"], seg["reveal"] + 0.12)
         if seg["idx"] > 0:
             mix.add_fx(audio.sfx("whoosh", nprng), seg["start"] - 0.12, 0.8)
@@ -258,9 +267,12 @@ def render(spec_path, preview=False):
         canvas = bg.copy()
         d = ImageDraw.Draw(canvas)
         # counter
-        txt = f"FLAG {seg['idx'] + 1} OF {n}" if seg["idx"] < n - 1 else "FINAL FLAG"
-        tw = d.textlength(txt, font=f_count)
-        d.text(((W - tw) / 2, 540), txt, font=f_count, fill=BRAND["ink"])
+        if spec.get("progress_dots"):
+            draw_progress(canvas, d, seg, n, t, spec)
+        else:
+            txt = f"FLAG {seg['idx'] + 1} OF {n}" if seg["idx"] < n - 1 else "FINAL FLAG"
+            tw = d.textlength(txt, font=f_count)
+            d.text(((W - tw) / 2, 540), txt, font=f_count, fill=BRAND["ink"])
         # transition slide-in for boards after the first
         slide = 0
         if seg["idx"] > 0:
@@ -321,13 +333,30 @@ def render(spec_path, preview=False):
         if t < seg["reveal"]:
             d.rounded_rectangle([140 + slide, ty, 940 + slide, ty + 26], radius=13, fill=(232, 218, 196))
             d.rounded_rectangle([140 + slide, ty, 140 + slide + max(26, int(800 * prog)), ty + 26], radius=13, fill=BRAND["sun"])
-            q = "GUESS!" if prog < 1 else "IRONING..." if seg["finish"] else ""
+            if prog < 1 and spec.get("countdown"):
+                q = f"GUESS!  {max(1, math.ceil(seg['build'] - (t - seg['start'])))}"
+            else:
+                q = "GUESS!" if prog < 1 else "IRONING..." if seg["finish"] else ""
             qw = d.textlength(q, font=f_small)
             d.text(((W - qw) / 2 + slide, ty + 46), q, font=f_small, fill=BRAND["coral"])
+        elif seg.get("fake") and t < seg["real_at"]:
+            k = (t - seg["reveal"]) / 0.25
+            sc = ease_out_back(min(1, k), 2.0) if k < 1 else 1.0
+            lab = b["fake_label"]
+            strike = min(1, max(0, (t - seg["reveal"] - 0.45) / 0.2))
+            if sc > 0.02:
+                lw, lh = max(2, int(lab.width * sc)), max(2, int(lab.height * sc))
+                l2 = lab.resize((lw, lh), Image.BILINEAR)
+                lx, ly = (W - lw) // 2, ty - 10 + (lab.height - lh) // 2
+                canvas.paste(l2, (lx, ly), l2)
+                if strike > 0:
+                    d.line([(lx + 20, ly + lh // 2), (lx + 20 + int((lw - 40) * strike), ly + lh // 2)], fill=BRAND["coral"], width=16)
         else:
-            k = (t - seg["reveal"]) / 0.3
+            k = (t - seg["real_at"]) / 0.3
             sc = ease_out_back(min(1, k), 2.0) if k < 1 else 1.0
             lab = b["label"]
+            if spec.get("confetti"):  # behind the label so the name stays readable
+                draw_confetti(d, t - seg["real_at"], (W // 2, ty + 60), seed=seg["idx"])
             if sc > 0.02:
                 lw, lh = max(2, int(lab.width * sc)), max(2, int(lab.height * sc))
                 l2 = lab.resize((lw, lh), Image.BILINEAR)
@@ -358,6 +387,71 @@ def render(spec_path, preview=False):
     json.dump(tl, open(os.path.join(out_dir, vid + ".timeline.json"), "w"), indent=1)
     print("rendered", out, f"{total:.1f}s")
     return out
+
+
+BADGE_COLORS = {"EASY": (31, 181, 168), "MEDIUM": (255, 194, 51), "HARD": (255, 90, 78),
+                "SPEED ROUND": (124, 92, 255), "TRAP": (29, 35, 64)}
+
+
+def draw_progress(canvas, d, seg, n, t, spec):
+    """Row of n dots (done / current / upcoming; last one marked as the trap) plus a difficulty badge."""
+    gap, r = 76, 21
+    x0 = W / 2 - gap * (n - 1) / 2
+    y = 505
+    for i in range(n):
+        cx = x0 + i * gap
+        if i < seg["idx"] or (i == seg["idx"] and t >= seg.get("real_at", seg["reveal"])):
+            d.ellipse([cx - r, y - r, cx + r, y + r], fill=BRAND["teal"])
+            d.line([(cx - 10, y), (cx - 3, y + 8), (cx + 11, y - 8)], fill=(255, 255, 255), width=5)
+        elif i == seg["idx"]:
+            pul = 1 + 0.18 * math.sin(t * 9)
+            rr = r * 1.25 * pul
+            d.ellipse([cx - rr, y - rr, cx + rr, y + rr], fill=BRAND["sun"], outline=BRAND["ink"], width=4)
+        else:
+            d.ellipse([cx - r, y - r, cx + r, y + r], outline=BRAND["ink"], width=4, fill=BRAND["cream"])
+        if i == n - 1 and spec.get("trap_last", True):
+            fw = font("black", 32)
+            d.text((cx - 6, y - 20), "!", font=fw, fill=BRAND["coral"] if i != seg["idx"] else BRAND["ink"])
+    txt = seg.get("badge")
+    if seg["idx"] == 0 and spec.get("hook_badge") and t < spec.get("hook_badge_secs", 2.0):
+        txt = spec["hook_badge"]
+    if txt:
+        f = font("black", 46)
+        col = BADGE_COLORS.get(txt, BRAND["ink"])
+        tw = d.textlength(txt, font=f)
+        bx, by = (W - tw) / 2, 552
+        d.rounded_rectangle([bx - 28, by - 6, bx + tw + 28, by + 58], radius=32, fill=col)
+        d.text((bx, by), txt, font=f, fill=(255, 255, 255) if col != BRAND["sun"] else BRAND["ink"])
+
+
+def draw_confetti(d, dt, origin, seed=0, n=80, life=1.0):
+    if dt < 0 or dt > life:
+        return
+    rng = random.Random(1000 + seed)
+    cols = [BRAND["coral"], BRAND["sun"], BRAND["teal"], (124, 92, 255), (255, 255, 255)]
+    a = 1 - dt / life
+    for _ in range(n):
+        ang = rng.uniform(math.pi * 1.05, math.pi * 1.95)
+        sp = rng.uniform(800, 1700)
+        vx, vy = math.cos(ang) * sp, math.sin(ang) * sp
+        x = origin[0] + vx * dt
+        y = origin[1] + vy * dt + 1500 * dt * dt
+        sz = rng.uniform(14, 26) * (0.6 + 0.4 * a)
+        c = rng.choice(cols)
+        d.rounded_rectangle([x - sz / 2, y - sz / 3, x + sz / 2, y + sz / 3], radius=3, fill=c)
+
+
+def fake_label(text):
+    f = font("black", 88)
+    tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    tw = int(tmp.textlength(text, font=f))
+    w, h = tw + 120, 150
+    im = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(im)
+    dd.rounded_rectangle([8, 16, w + 8, h + 16], radius=75, fill=(0, 0, 0, 70))
+    dd.rounded_rectangle([0, 0, w, h], radius=75, fill=(255, 236, 232), outline=BRAND["coral"], width=6)
+    dd.text((60, (h - 104) // 2 + 4), text, font=f, fill=BRAND["coral"])
+    return im
 
 
 def loudnorm_filter(wav, I=-14, TP=-1.5, LRA=11):

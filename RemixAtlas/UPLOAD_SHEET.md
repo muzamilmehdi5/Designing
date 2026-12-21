@@ -11,7 +11,7 @@ Every video, same settings:
 
 ---
 
-## S006_gumballs_v2  ·  file `RemixAtlas/RENDERS/S006_gumballs_v2.mp4`
+## S007_gumballs_v3  ·  file `RemixAtlas/RENDERS/S007_gumballs_v3.mp4`
 
 **Schedule:** Tue 22 Dec 2026 15:00 UTC  (= 10:00 New York · 15:00 London · Wed 02:00 Sydney)
 
