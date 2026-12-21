@@ -51,5 +51,11 @@
    "youtube_id": null,
    "url": null
   }
- ]
+ ],
+ "channel": {
+  "handle": "@RemixAtlas",
+  "channel_id": "UCLRCd9dvQJqT9WLZxtWe68A",
+  "url": "https://www.youtube.com/@RemixAtlas",
+  "confirmed_by_owner": "2026-12-22"
+ }
 }

@@ -5,8 +5,8 @@
    "id": "T01",
    "title": "OWNER: create the Remix Atlas brand channel in YouTube (owner's Google account)",
    "owner": "human",
-   "status": "done_by_owner_unconfirmed",
-   "detail": "youtube.com \u2192 profile \u2192 Settings \u2192 'Add or manage your channel(s)' \u2192 Create a channel. Name 'Remix Atlas', handle @RemixAtlas (fallbacks in BRAND_GUIDELINES.md). Upload ASSETS/brand/avatar.png and banner.jpg, paste ASSETS/brand/channel_description.txt, apply settings from CHANNEL_STRATEGY.md. Phone-verify the channel (needed for custom thumbnails). | 2026-12-22: owner says channel is ready. @RemixAtlas resolves to a channel titled 'remix atlantis' (UCLRCd9dvQJqT9WLZxtWe68A, 0 videos): need the owner to confirm it is theirs."
+   "status": "done",
+   "detail": "youtube.com \u2192 profile \u2192 Settings \u2192 'Add or manage your channel(s)' \u2192 Create a channel. Name 'Remix Atlas', handle @RemixAtlas (fallbacks in BRAND_GUIDELINES.md). Upload ASSETS/brand/avatar.png and banner.jpg, paste ASSETS/brand/channel_description.txt, apply settings from CHANNEL_STRATEGY.md. Phone-verify the channel (needed for custom thumbnails). | 2026-12-22: owner says channel is ready. @RemixAtlas resolves to a channel titled 'remix atlantis' (UCLRCd9dvQJqT9WLZxtWe68A, 0 videos): need the owner to confirm it is theirs. | Owner confirmed 2026-12-22: channel is theirs. Remaining owner fix: display name reads 'remix atlantis', should be 'Remix Atlas' (Studio \u2192 Customization \u2192 Basic info)."
   },
   {
    "id": "T02",

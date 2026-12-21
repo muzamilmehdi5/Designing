@@ -3,7 +3,7 @@
 _Append newest entries at the top. Every session: read this and TASK_QUEUE.json first._
 
 ## Current state (2026-12-21)
-- **Channel:** NOT created yet. It needs the owner's Google login (T01).
+- **Channel:** @RemixAtlas, ID UCLRCd9dvQJqT9WLZxtWe68A (owner confirmed 2026-12-22). Display name currently 'remix atlantis'; owner to rename to 'Remix Atlas'.
 - **Uploads:** none. YouTube API not authorized (T02). **Nothing has been published.**
 - **Videos ready:** 5 Shorts rendered and QC'd (scores 74–82, see RENDERS/qc/QC_REPORT.md), with metadata in SCRIPTS/*.meta.json and thumbnails in THUMBNAILS/.
 - **Money spent:** $0.
@@ -12,6 +12,7 @@ _Append newest entries at the top. Every session: read this and TASK_QUEUE.json 
 ### 2026-12-21 — session 1 (continued)
 - Owner reports the channel is created. Lookup: @RemixAtlas is a channel titled "remix atlantis" (UCLRCd9dvQJqT9WLZxtWe68A), 0 videos. **Unconfirmed that it is ours.**
 - Still no API token in the container, and no owner computer attached, so uploads can't be automated yet.
+- Owner confirmed @RemixAtlas / UCLRCd9dvQJqT9WLZxtWe68A is ours.
 - Wrote UPLOAD_SHEET.md so the owner can upload and schedule all 5 manually in Studio now.
 
 ### 2026-12-21 — session 1

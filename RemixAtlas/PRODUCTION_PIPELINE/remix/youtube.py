@@ -26,6 +26,7 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.force-ssl",
           "https://www.googleapis.com/auth/yt-analytics.readonly"]
 CAL = os.path.join(ROOT, "CONTENT_CALENDAR.json")
+CHANNEL_ID = "UCLRCd9dvQJqT9WLZxtWe68A"  # @RemixAtlas, confirmed by owner 2026-12-22
 
 
 def creds():
@@ -76,8 +77,8 @@ def upload(vid):
     from googleapiclient.http import MediaFileUpload
     meta = json.load(open(os.path.join(ROOT, "SCRIPTS", vid + ".meta.json")))
     ch = whoami()["items"][0]
-    if ch["snippet"]["title"] != "Remix Atlas":
-        raise SystemExit(f"Token controls '{ch['snippet']['title']}', not Remix Atlas. Re-run auth and pick the right channel.")
+    if ch["id"] != CHANNEL_ID:
+        raise SystemExit(f"Token controls '{ch['snippet']['title']}' ({ch['id']}), not Remix Atlas ({CHANNEL_ID}). Re-run auth and pick the right channel.")
     body = {
         "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
                     "categoryId": meta.get("categoryId", "27"), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
