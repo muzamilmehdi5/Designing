@@ -18,7 +18,8 @@ Yeh kaam aap ko khud karna hai. Google naye account par phone verification aur C
 4. Handle: **@Flagstruct** (22 Dec ko free tha). Agar le liya gaya ho to `@FlagstructShorts` ya `@Flagstruct.TV` try karein.
 
 ## Step 3 — Branding (YouTube Studio → Customization)
-- **Profile picture:** `RemixAtlas/ASSETS/brand/avatar.png`
+- **Profile picture:** `RemixAtlas/ASSETS/brand/logo_mark.png` (same as avatar.png)
+- **Video watermark:** `RemixAtlas/ASSETS/brand/watermark.png` (Branding → Video watermark → End of video)
 - **Banner:** `RemixAtlas/ASSETS/brand/banner.jpg`
 - **Description:** `RemixAtlas/ASSETS/brand/channel_description.txt` ka text paste karein.
 
